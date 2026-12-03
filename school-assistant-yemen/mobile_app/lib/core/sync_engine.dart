@@ -77,6 +77,14 @@ class SyncEngine extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> syncNow() async {
     final s = Session.instance;
     if (syncing || !s.isLoggedIn) return;
+    if (s.demo) {
+      // test mode: everything stays on the phone, nothing to send
+      net = NetState.online;
+      lastSuccess = DateTime.now();
+      lastFailed = false;
+      await refreshCounts();
+      return;
+    }
     syncing = true;
     lastError = null;
     notifyListeners();

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/api.dart';
+import '../core/repo.dart';
 import '../core/session.dart';
 import '../core/strings.dart';
 import 'widgets.dart';
@@ -21,7 +22,40 @@ class _ReportsScreenState extends State<ReportsScreen> {
   String _r = 'students';
   Future<dynamic>? _f;
 
-  void _load() => setState(() => _f = Api.instance.get('/api/schools/${Session.instance.schoolId}/reports/$_r'));
+  void _load() => setState(() => _f = Session.instance.demo ? _demo() : Api.instance.get('/api/schools/${Session.instance.schoolId}/reports/$_r'));
+
+  Future<Map<String, dynamic>> _demo() async {
+    final r = Repo.instance;
+    if (_r == 'students') {
+      final cn = await r.classNames();
+      final sc = await r.studentClass();
+      return {
+        'columns': [
+          {'key': 'student_no', 'label': 'الرقم المدرسي'},
+          {'key': 'full_name', 'label': 'اسم الطالب'},
+          {'key': 'class', 'label': 'الصف'},
+        ],
+        'rows': [for (final s in await r.allStudents()) {...s, 'class': cn[sc[s['id']]] ?? ''}],
+      };
+    }
+    if (_r == 'submissions') {
+      return {
+        'columns': [
+          {'key': 'teacher_name', 'label': 'المعلم'},
+          {'key': 'title', 'label': 'العنوان'},
+          {'key': 'status', 'label': 'الحالة'},
+        ],
+        'rows': await r.submissions(),
+      };
+    }
+    return {
+      'columns': [
+        {'key': 'full_name', 'label': 'الاسم'},
+        {'key': 'role', 'label': 'الدور'},
+      ],
+      'rows': await r.staff(),
+    };
+  }
 
   @override
   void initState() {

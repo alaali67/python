@@ -56,7 +56,11 @@ class Repo {
   }
 
   // ---------------------------------------------------------------- operation queue
+  /// Local state for a fresh save: test mode has no server, so it is final immediately.
+  String get _ls => _s.demo ? 'synced' : 'pending';
+
   Future<void> _enqueue(Transaction tx, String entity, String recordId, int? baseVersion, Map<String, dynamic> data) async {
+    if (_s.demo) return;
     final existing = await tx.query('pending_ops',
         where: "entity = ? AND record_id = ? AND status IN ('pending','failed')", whereArgs: [entity, recordId]);
     if (existing.isNotEmpty) {
@@ -121,7 +125,7 @@ class Repo {
           'version': old?['version'],
           'updated_at': DateTime.now().toIso8601String(),
         };
-        await _db.putRecord('attendance', data, localStatus: 'pending', tx: tx);
+        await _db.putRecord('attendance', data, localStatus: _ls, tx: tx);
         await _enqueue(tx, 'attendance', id, old?['version'] as int?, Map<String, dynamic>.from(data)..remove('version'));
       }
     });
@@ -149,7 +153,7 @@ class Repo {
       'created_at': DateTime.now().toIso8601String(),
     };
     await _db.db.transaction((tx) async {
-      await _db.putRecord('exam', data, localStatus: 'pending', tx: tx);
+      await _db.putRecord('exam', data, localStatus: _ls, tx: tx);
       await _enqueue(tx, 'exam', id, null, data);
     });
     _changed();
@@ -184,7 +188,7 @@ class Repo {
           'version': old?['version'],
           'updated_at': DateTime.now().toIso8601String(),
         };
-        await _db.putRecord('mark', data, localStatus: 'pending', tx: tx);
+        await _db.putRecord('mark', data, localStatus: _ls, tx: tx);
         await _enqueue(tx, 'mark', id, old?['version'] as int?, Map<String, dynamic>.from(data)..remove('version'));
       }
     });
@@ -222,12 +226,21 @@ class Repo {
       'ref_id': refId,
       'title': title,
       'note': note,
-      'status': 'pending',
+      'status': _s.demo ? (reuse ? 'resubmitted' : 'submitted') : 'pending',
       'teacher_user_id': _s.userId,
+      'teacher_name': _s.user?['full_name'],
       'submitted_at': DateTime.now().toIso8601String(),
     };
+    final demoPlan = _s.demo && kind == 'lesson_plan' ? await _db.record('lesson_plan', refId) : null;
     await _db.db.transaction((tx) async {
-      await _db.putRecord('submission', data, localStatus: 'pending', tx: tx);
+      await _db.putRecord('submission', data, localStatus: _ls, tx: tx);
+      if (demoPlan != null) {
+        final p = demoPlan;
+        {
+          p.remove('_local_status');
+          await _db.putRecord('lesson_plan', {...p, 'status': 'submitted'}, tx: tx);
+        }
+      }
       await _enqueue(tx, 'submission', id, null, {'kind': kind, 'ref_id': refId, 'title': title, 'note': note});
     });
     _changed();
@@ -255,7 +268,7 @@ class Repo {
     };
     data.remove('_local_status');
     await _db.db.transaction((tx) async {
-      await _db.putRecord('lesson_plan', data, localStatus: 'pending', tx: tx);
+      await _db.putRecord('lesson_plan', data, localStatus: _ls, tx: tx);
       await _enqueue(tx, 'lesson_plan', id, old?['version'] as int?, {
         'plan_type': data['plan_type'],
         'title': data['title'],
@@ -294,7 +307,7 @@ class Repo {
       'created_at': DateTime.now().toIso8601String(),
     };
     await _db.db.transaction((tx) async {
-      await _db.putRecord('message', data, localStatus: 'pending', tx: tx);
+      await _db.putRecord('message', data, localStatus: _ls, tx: tx);
       await _enqueue(tx, 'message', id, null, {'recipient_id': recipientId, 'subject': subject, 'body': body});
     });
     _changed();
@@ -331,4 +344,56 @@ class Repo {
 
   Future<int> filesSize() async =>
       Sqflite.firstIntValue(await _db.db.rawQuery('SELECT COALESCE(SUM(size),0) FROM files')) ?? 0;
+}
+
+/// Test-mode review on the phone (in real use the decision is made on the server).
+extension DemoReview on Repo {
+  Future<void> demoReview(Map<String, dynamic> sub, String action, String? comment) async {
+    final db = LocalDb.instance;
+    final status = action == 'approve' ? 'approved' : 'returned';
+    final s = Map<String, dynamic>.from(sub)..remove('_local_status');
+    final refId = s['ref_id'] as String?;
+    // read everything first: sqflite must not be queried outside the transaction while it is open
+    final plan = refId != null && s['kind'] == 'lesson_plan' ? await db.record('lesson_plan', refId) : null;
+    final exam = refId != null && s['kind'] == 'grades' ? await db.record('exam', refId) : null;
+    final marks = refId != null && s['kind'] == 'grades' ? await db.records('mark', refId: refId) : <Map<String, dynamic>>[];
+    await db.db.transaction((tx) async {
+      await db.putRecord('submission', {...s, 'status': status}, tx: tx);
+      await db.putRecord('review', {
+        'id': const Uuid().v4(),
+        'school_id': s['school_id'],
+        'submission_id': s['id'],
+        'action': action,
+        'comment': comment,
+        'created_at': DateTime.now().toIso8601String(),
+      }, tx: tx);
+      if (plan != null) {
+        final p = plan;
+        {
+          p.remove('_local_status');
+          await db.putRecord('lesson_plan', {...p, 'status': status, if (comment != null) 'admin_feedback': comment}, tx: tx);
+        }
+      }
+      if (action == 'approve') {
+        final e = exam;
+        if (e != null) {
+          e.remove('_local_status');
+          await db.putRecord('exam', {...e, 'status': 'approved'}, tx: tx);
+        }
+        for (final m in marks) {
+          m.remove('_local_status');
+          await db.putRecord('mark', {...m, 'locked': true}, tx: tx);
+        }
+      }
+      await db.putRecord('notification', {
+        'id': const Uuid().v4(),
+        'school_id': s['school_id'],
+        'title': action == 'approve' ? 'تم اعتماد إرساليتك' : 'أعيدت إرساليتك للتعديل',
+        'body': '${s['title']}${comment == null ? '' : ' — $comment'}',
+        'kind': 'review',
+        'ref_id': s['id'],
+        'created_at': DateTime.now().toIso8601String(),
+      }, tx: tx);
+    });
+  }
 }

@@ -85,6 +85,7 @@ class HomeScreen extends StatelessWidget {
             onRefresh: () => SyncEngine.instance.syncNow(),
             child: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
               const DemoBanner(),
+              const UpdateCheckOnce(),
               _header(context, s),
               if (!s.isTeacher) _AdminStats(key: ValueKey(s.schoolId)),
               if (s.isTeacher) _TeacherStats(key: ValueKey(s.schoolId)),
@@ -225,6 +226,18 @@ Widget _stat(BuildContext context, int n, String label, {bool warn = false}) => 
       ),
     );
 
+Future<Map<String, dynamic>> _demoDashboard() async {
+  final r = Repo.instance;
+  final subs = await r.submissions();
+  return {
+    'students': (await r.allStudents()).length,
+    'teachers': 1,
+    'pending_submissions': subs.where((x) => ['submitted', 'resubmitted', 'under_review'].contains(x['status'])).length,
+    'attendance_today': <String, int>{},
+    'open_conflicts': 0,
+  };
+}
+
 /// Real figures from the server (only shown when online); never invented.
 class _AdminStats extends StatelessWidget {
   const _AdminStats({super.key});
@@ -232,7 +245,7 @@ class _AdminStats extends StatelessWidget {
   Widget build(BuildContext context) {
     final sid = Session.instance.schoolId;
     return FutureBuilder<dynamic>(
-      future: Api.instance.get('/api/schools/$sid/dashboard'),
+      future: Session.instance.demo ? _demoDashboard() : Api.instance.get('/api/schools/$sid/dashboard'),
       builder: (context, snap) {
         if (snap.hasError) {
           return Padding(padding: const EdgeInsets.all(12), child: Text(tr('requires_internet'), textAlign: TextAlign.center));

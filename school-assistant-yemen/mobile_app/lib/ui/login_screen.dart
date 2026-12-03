@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/api.dart';
+import '../core/demo.dart';
 import '../core/session.dart';
 import '../core/settings.dart';
 import '../core/strings.dart';
@@ -92,6 +93,20 @@ class _LoginScreenState extends State<LoginScreen> {
                   Text(tr('app_name'), textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 24),
+                  if (Demo.enabled && !_activate)
+                    Card(
+                      color: const Color(0xFFFFF4D6),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Text(
+                          AppSettings.instance.isArabic
+                              ? 'وضع التجربة (بدون خادم):\nالإدارة: admin   •   المعلم: teacher\nكلمة المرور: ${Demo.password}'
+                              : 'Test mode (no server needed):\nAdministration: admin   •   Teacher: teacher\nPassword: ${Demo.password}',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: Colors.black87),
+                        ),
+                      ),
+                    ),
                   if (widget.expired)
                     Card(
                       color: Colors.orange.shade100,
@@ -141,7 +156,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ExpansionTile(
                     tilePadding: EdgeInsets.zero,
                     title: Text(tr('server')),
-                    initiallyExpanded: !_server.text.contains('.') ,
+                    initiallyExpanded: !Demo.enabled && !_server.text.contains('.'),
                     children: [
                       TextFormField(
                         controller: _server,
@@ -150,6 +165,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         decoration: InputDecoration(hintText: tr('server_hint'), prefixIcon: const Icon(Icons.dns)),
                         onChanged: (_) => setState(() {}),
                         validator: (v) {
+                          if (Demo.login(_user.text, _pw.text) != null) return null; // test mode needs no server
                           final u = Uri.tryParse((v ?? '').trim());
                           return (u == null || !(u.isScheme('https') || u.isScheme('http')) || u.host.isEmpty) ? tr('server_hint') : null;
                         },

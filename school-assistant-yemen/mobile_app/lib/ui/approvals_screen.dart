@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/api.dart';
+import '../core/repo.dart';
 import '../core/session.dart';
 import '../core/strings.dart';
 import 'widgets.dart';
@@ -16,13 +17,19 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
   late Future<dynamic> _f;
   String get _base => '/api/schools/${Session.instance.schoolId}';
 
+  Future<dynamic> _fetch() async {
+    if (!Session.instance.demo) return Api.instance.get('$_base/submissions');
+    final subs = await Repo.instance.submissions();
+    return subs.where((x) => x['status'] != 'pending').toList();
+  }
+
   @override
   void initState() {
     super.initState();
-    _f = Api.instance.get('$_base/submissions');
+    _f = _fetch();
   }
 
-  void _reload() => setState(() => _f = Api.instance.get('$_base/submissions'));
+  void _reload() => setState(() => _f = _fetch());
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +53,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> {
                 Card(
                   child: ListTile(
                     title: Text(s['title'] as String),
-                    subtitle: Text('${s['teacher_name']}\n${(s['submitted_at'] as String).replaceFirst('T', ' ').split('.').first}'),
+                    subtitle: Text('${s['teacher_name'] ?? ''}\n${((s['submitted_at'] ?? '') as String).replaceFirst('T', ' ').split('.').first}'),
                     isThreeLine: true,
                     trailing: StatusPill(s['status'] as String),
                     onTap: () async {
@@ -79,7 +86,41 @@ class _SubmissionDetailState extends State<_SubmissionDetail> {
   @override
   void initState() {
     super.initState();
-    _f = Api.instance.get(_path);
+    _f = Session.instance.demo ? _localDetail() : Api.instance.get(_path);
+  }
+
+  /// Test mode: same shape as the server's submission detail, built from data on the phone.
+  Future<Map<String, dynamic>> _localDetail() async {
+    final r = Repo.instance;
+    final sub = (await r.submissions()).firstWhere((x) => x['id'] == widget.id);
+    final out = Map<String, dynamic>.from(sub);
+    out['reviews'] = await r.reviews(widget.id);
+    final refId = sub['ref_id'] as String?;
+    if (sub['kind'] == 'grades' && refId != null) {
+      final exams = await r.exams();
+      final exam = exams.firstWhere((e) => e['id'] == refId, orElse: () => <String, dynamic>{});
+      if (exam.isNotEmpty) {
+        final students = await r.studentsInClass(exam['class_id'] as String);
+        final marks = await r.marks(refId);
+        final rows = [
+          for (final st in students)
+            {
+              'name': st['full_name'],
+              'mark': marks[st['id']]?['mark'],
+              'mark_status': marks[st['id']]?['mark_status'] ?? 'missing',
+            }
+        ];
+        final missing = rows.where((x) => x['mark'] == null && x['mark_status'] == 'missing').length;
+        out['content'] = {'exam': exam, 'rows': rows, 'incomplete': missing > 0, 'missing_count': missing};
+      }
+    } else if (sub['kind'] == 'lesson_plan' && refId != null) {
+      for (final t in ['lesson', 'daily', 'weekly', 'monthly', 'semester', 'annual']) {
+        for (final p in await r.plans(t)) {
+          if (p['id'] == refId) out['content'] = p;
+        }
+      }
+    }
+    return out;
   }
 
   Future<void> _act(String action) async {
@@ -90,7 +131,13 @@ class _SubmissionDetailState extends State<_SubmissionDetail> {
     if (action == 'approve' && !await confirmDialog(context, '${tr('approve')}?')) return;
     setState(() => _busy = true);
     try {
-      await Api.instance.post('$_path/review', {'action': action, 'comment': _comment.text.trim().isEmpty ? null : _comment.text.trim()});
+      final comment = _comment.text.trim().isEmpty ? null : _comment.text.trim();
+      if (Session.instance.demo) {
+        final sub = (await Repo.instance.submissions()).firstWhere((x) => x['id'] == widget.id);
+        await Repo.instance.demoReview(sub, action, comment);
+      } else {
+        await Api.instance.post('$_path/review', {'action': action, 'comment': comment});
+      }
       if (mounted) Navigator.pop(context);
     } on ApiException catch (e) {
       if (mounted) toast(context, e.toString(), error: true);

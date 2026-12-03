@@ -6,6 +6,7 @@ import '../core/session.dart';
 import '../core/settings.dart';
 import '../core/strings.dart';
 import '../core/sync_engine.dart';
+import '../core/updater.dart';
 import 'widgets.dart';
 
 /// Profile & settings: language (Arabic/English), theme (light/dark/auto), font size, PIN lock,
@@ -140,10 +141,16 @@ class SettingsScreen extends StatelessWidget {
               title: Text(tr('logout'), style: const TextStyle(color: Colors.red)),
               onTap: () => _logout(context),
             ),
+            ListTile(
+              leading: const Icon(Icons.system_update),
+              title: Text(st.isArabic ? 'التحقق من وجود تحديث' : 'Check for updates'),
+              subtitle: Text('${st.isArabic ? 'الإصدار الحالي' : 'Current build'}: ${Updater.currentBuild}'),
+              onTap: () => checkForUpdate(context, manual: true),
+            ),
             AboutListTile(
               icon: const Icon(Icons.info_outline),
               applicationName: tr('app_name'),
-              applicationVersion: '1.0.0',
+              applicationVersion: '1.0.${Updater.currentBuild}',
               applicationLegalese: 'يوسف أحمد صغير محمد الحوري',
               child: Text(tr('about')),
             ),

@@ -6,6 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:uuid/uuid.dart';
 
 import 'api.dart';
+import 'demo.dart';
 import 'local_db.dart';
 import 'logic.dart';
 
@@ -32,6 +33,7 @@ class Session extends ChangeNotifier {
 
   bool get isLoggedIn => user != null && refreshToken != null;
   bool get hasLocalUser => user != null;
+  bool get demo => accessToken == 'demo' && refreshToken == 'demo';
   Map<String, dynamic>? get school {
     for (final s in schools) {
       if (s['id'] == schoolId) return s;
@@ -95,6 +97,13 @@ class Session extends ChangeNotifier {
 
   Future<void> login(String username, String password) async {
     final previousUser = await LocalDb.instance.getKv('user');
+    final demoSession = Demo.login(username, password);
+    if (demoSession != null) {
+      await _guardUserSwitch(previousUser, demoSession);
+      await Demo.seed();
+      await _apply(demoSession);
+      return;
+    }
     final d = await Api.instance.post('/api/auth/login', {
       'username': username.trim(),
       'password': password,
@@ -123,7 +132,8 @@ class Session extends ChangeNotifier {
     if (previousUserJson == null) return;
     final prev = jsonDecode(previousUserJson) as Map;
     final next = d['user'] as Map;
-    if (prev['id'] != next['id']) {
+    final bothDemo = '${prev['id']}'.startsWith('demo-') && '${next['id']}'.startsWith('demo-');
+    if (prev['id'] != next['id'] && !bothDemo) {
       final keepDevice = deviceId;
       await LocalDb.instance.wipeAll();
       await LocalDb.instance.setKv('device_id', keepDevice);
@@ -132,6 +142,7 @@ class Session extends ChangeNotifier {
 
   Future<bool> refresh() async {
     if (refreshToken == null) return false;
+    if (demo) return true;
     try {
       final d = await Api.instance.post('/api/auth/refresh', {'refresh_token': refreshToken});
       await _apply(Map<String, dynamic>.from(d as Map));
@@ -146,6 +157,7 @@ class Session extends ChangeNotifier {
   }
 
   Future<void> changePassword(String oldPw, String newPw) async {
+    if (demo) throw ApiException(0, 'غير متاح في الوضع التجريبي');
     final d = await Api.instance.post('/api/auth/change-password', {'old_password': oldPw, 'new_password': newPw});
     await _apply(Map<String, dynamic>.from(d as Map));
   }

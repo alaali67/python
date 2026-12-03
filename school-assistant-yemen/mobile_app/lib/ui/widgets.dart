@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../core/logic.dart';
 import '../core/session.dart';
+import '../core/settings.dart';
+import '../core/updater.dart';
 import '../core/strings.dart';
 import '../core/sync_engine.dart';
 import 'sync_center_screen.dart';
@@ -209,4 +211,62 @@ class AssignmentPicker extends StatelessWidget {
       onChanged: (id) => onChanged(assignments.firstWhere((a) => a['id'] == id)),
     );
   }
+}
+
+/// Checks GitHub releases for a newer build and offers a one-tap update.
+Future<void> checkForUpdate(BuildContext context, {bool manual = false}) async {
+  final u = await Updater.check();
+  if (!context.mounted) return;
+  if (u == null) {
+    if (manual) toast(context, AppSettings.instance.isArabic ? 'لديك أحدث إصدار' : 'You have the latest version');
+    return;
+  }
+  final ar = AppSettings.instance.isArabic;
+  final go = await confirmDialog(
+      context,
+      ar
+          ? 'يتوفر تحديث جديد للتطبيق (إصدار ${u.build}، ${(u.size / 1048576).toStringAsFixed(0)} ميغابايت). هل تريد تنزيله وتثبيته الآن؟\nبياناتك المحفوظة على الجهاز لن تُحذف.'
+          : 'A new version is available (build ${u.build}, ${(u.size / 1048576).toStringAsFixed(0)} MB). Download and install now?\nYour saved data stays on the device.');
+  if (!go || !context.mounted) return;
+  final progress = ValueNotifier<double>(0);
+  showDialog<void>(
+    context: context,
+    barrierDismissible: false,
+    builder: (c) => AlertDialog(
+      title: Text(ar ? 'جارٍ تنزيل التحديث…' : 'Downloading update…'),
+      content: ValueListenableBuilder<double>(
+        valueListenable: progress,
+        builder: (_, v, __) => LinearProgressIndicator(value: v > 0 ? v : null),
+      ),
+    ),
+  );
+  final err = await Updater.downloadAndInstall(u, (v) => progress.value = v);
+  if (context.mounted) {
+    Navigator.of(context, rootNavigator: true).pop();
+    if (err != null) toast(context, err, error: true);
+  }
+}
+
+/// Runs the update check once per app launch, shortly after the dashboard opens.
+class UpdateCheckOnce extends StatefulWidget {
+  const UpdateCheckOnce({super.key});
+  static bool _done = false;
+  @override
+  State<UpdateCheckOnce> createState() => _UpdateCheckOnceState();
+}
+
+class _UpdateCheckOnceState extends State<UpdateCheckOnce> {
+  @override
+  void initState() {
+    super.initState();
+    if (!UpdateCheckOnce._done) {
+      UpdateCheckOnce._done = true;
+      Future.delayed(const Duration(seconds: 3), () {
+        if (mounted) checkForUpdate(context);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
 }
