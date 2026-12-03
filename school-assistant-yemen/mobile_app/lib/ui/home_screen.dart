@@ -8,6 +8,7 @@ import '../core/strings.dart';
 import '../core/sync_engine.dart';
 import 'approvals_screen.dart';
 import 'attendance_screen.dart';
+import 'chat_screen.dart';
 import 'grades_screen.dart';
 import 'library_screen.dart';
 import 'messages_screen.dart';
@@ -50,6 +51,7 @@ List<Shortcut> shortcutsFor(Session s) {
       Shortcut('plans', Icons.calendar_month_rounded, const Color(0xFFC2410C), () => const PlansScreen(initialType: 'annual')),
       Shortcut('timetable', Icons.table_chart_rounded, const Color(0xFF0F2547), () => const TimetableScreen()),
       Shortcut('curriculum', Icons.local_library_rounded, const Color(0xFF9D174D), () => const LibraryScreen()),
+      Shortcut('chat', Icons.forum_rounded, const Color(0xFF0891B2), () => const ChatListScreen()),
       Shortcut('messages', Icons.campaign_rounded, const Color(0xFFDC2626), () => const MessagesScreen()),
       Shortcut('my_submissions', Icons.outbox_rounded, const Color(0xFF4F46E5), () => const SubmissionsScreen()),
       Shortcut('sync_center', Icons.sync_rounded, const Color(0xFF475569), () => const SyncCenterScreen()),
@@ -59,6 +61,7 @@ List<Shortcut> shortcutsFor(Session s) {
     if (s.can('submissions.review'))
       Shortcut('approvals', Icons.task_alt_rounded, const Color(0xFF0F8F7E), () => const ApprovalsScreen()),
     Shortcut('team', Icons.diversity_3_rounded, const Color(0xFF2563EB), () => const TeamScreen()),
+    Shortcut('chat', Icons.forum_rounded, const Color(0xFF0891B2), () => const ChatListScreen()),
     if (s.can('students.view')) Shortcut('my_students', Icons.groups_rounded, const Color(0xFF7C3AED), () => const StudentsScreen()),
     Shortcut('messages', Icons.campaign_rounded, const Color(0xFFDC2626), () => const MessagesScreen()),
     if (s.can('reports.view')) Shortcut('reports', Icons.summarize_rounded, const Color(0xFFB7791F), () => const ReportsScreen()),
@@ -69,7 +72,8 @@ List<Shortcut> shortcutsFor(Session s) {
   ];
 }
 
-String labelOf(String key) => key == 'team' ? teamLabel() : tr(key);
+String labelOf(String key) =>
+    key == 'team' ? teamLabel() : (key == 'chat' ? (AppSettings.instance.isArabic ? 'الدردشة' : 'Chat') : tr(key));
 
 String roleName(String r) {
   if (!AppSettings.instance.isArabic) return r.replaceAll('_', ' ');

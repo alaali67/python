@@ -348,6 +348,30 @@ class Repo {
     _changed();
   }
 
+  /// Conversation with one person, oldest first.
+  Future<List<Map<String, dynamic>>> chatWith(String peerId) async {
+    final me = _s.userId;
+    final rows = (await messages())
+        .where((m) => (m['sender_id'] == me && m['recipient_id'] == peerId) || (m['sender_id'] == peerId && m['recipient_id'] == me))
+        .toList();
+    rows.sort((a, b) => ((a['created_at'] ?? '') as String).compareTo((b['created_at'] ?? '') as String));
+    return rows;
+  }
+
+  /// Marks the peer's messages to me as read (locally at once; on the server when online).
+  Future<List<String>> markChatRead(String peerId) async {
+    final me = _s.userId;
+    final ids = <String>[];
+    for (final m in await messages()) {
+      if (m['sender_id'] == peerId && m['recipient_id'] == me && m['read_at'] == null) {
+        final ls = m.remove('_local_status') as String? ?? 'synced';
+        await _db.putRecord('message', {...m, 'read_at': DateTime.now().toIso8601String()}, localStatus: ls);
+        ids.add(m['id'] as String);
+      }
+    }
+    return ids;
+  }
+
   Future<List<Map<String, dynamic>>> notifications() async {
     final rows = await _db.records('notification', schoolId: sid);
     rows.sort((a, b) => ((b['created_at'] ?? '') as String).compareTo((a['created_at'] ?? '') as String));
