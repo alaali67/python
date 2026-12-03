@@ -121,9 +121,45 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: const TextStyle(fontWeight: FontWeight.bold)),
             actions: [
               IconButton(
+                icon: const Icon(Icons.forum_rounded),
+                tooltip: labelOf('chat'),
+                onPressed: () => _open(const ChatListScreen()),
+              ),
+              IconButton(
                 icon: const Icon(Icons.notifications_none_rounded),
                 tooltip: tr('notifications'),
                 onPressed: () => _open(const NotificationsScreen()),
+              ),
+              PopupMenuButton<int>(
+                icon: const Icon(Icons.more_vert_rounded),
+                tooltip: AppSettings.instance.isArabic ? 'القائمة' : 'Menu',
+                onSelected: (i) {
+                  if (i == -1) {
+                    _open(const SettingsScreen());
+                  } else {
+                    _open(items[i].page());
+                  }
+                },
+                itemBuilder: (_) => [
+                  for (var i = 0; i < items.length; i++)
+                    PopupMenuItem<int>(
+                      value: i,
+                      child: Row(children: [
+                        Icon(items[i].icon, color: items[i].color, size: 20),
+                        const SizedBox(width: 12),
+                        Text(labelOf(items[i].key)),
+                      ]),
+                    ),
+                  const PopupMenuDivider(),
+                  PopupMenuItem<int>(
+                    value: -1,
+                    child: Row(children: [
+                      const Icon(Icons.settings_rounded, size: 20),
+                      const SizedBox(width: 12),
+                      Text(tr('settings')),
+                    ]),
+                  ),
+                ],
               ),
             ],
           ),

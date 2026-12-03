@@ -1,6 +1,14 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:audioplayers/audioplayers.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:open_filex/open_filex.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
+import 'package:uuid/uuid.dart';
 
 import '../core/api.dart';
 import '../core/repo.dart';
@@ -171,11 +179,21 @@ class _ChatScreenState extends State<ChatScreen> {
   List<Map<String, dynamic>> _msgs = [];
   Timer? _t;
   String get _peerId => widget.peer['id'] as String;
+  final AudioRecorder _rec = AudioRecorder();
+  final AudioPlayer _player = AudioPlayer();
+  bool _recording = false;
+  DateTime? _recStart;
+  Timer? _recTick;
+  String? _playing;
 
   @override
   void initState() {
     super.initState();
     _refresh();
+    _text.addListener(() => setState(() {}));
+    _player.onPlayerComplete.listen((_) {
+      if (mounted) setState(() => _playing = null);
+    });
     _t = Timer.periodic(const Duration(seconds: 5), (_) async {
       await SyncEngine.instance.syncNow();
       _refresh();
@@ -185,6 +203,9 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   void dispose() {
     _t?.cancel();
+    _recTick?.cancel();
+    _rec.dispose();
+    _player.dispose();
     _text.dispose();
     _scroll.dispose();
     super.dispose();
@@ -215,6 +236,184 @@ class _ChatScreenState extends State<ChatScreen> {
     await Repo.instance.sendMessage(_peerId, '', body);
     await _refresh();
     unawaited(SyncEngine.instance.syncNow());
+  }
+
+  /// Keeps a private copy of the file inside the app so it stays available offline.
+  Future<String> _keep(String src, String name) async {
+    final dir = Directory(p.join((await getApplicationDocumentsDirectory()).path, 'chat'));
+    if (!await dir.exists()) await dir.create(recursive: true);
+    final dest = p.join(dir.path, '${const Uuid().v4()}_$name');
+    await File(src).copy(dest);
+    return dest;
+  }
+
+  static String _kindOf(String name) {
+    final e = p.extension(name).toLowerCase();
+    if (['.jpg', '.jpeg', '.png', '.gif', '.webp', '.heic', '.bmp'].contains(e)) return 'image';
+    if (['.m4a', '.aac', '.mp3', '.wav', '.ogg', '.opus', '.amr'].contains(e)) return 'audio';
+    if (['.mp4', '.3gp', '.mov', '.mkv', '.webm'].contains(e)) return 'video';
+    return 'file';
+  }
+
+  Future<void> _sendFile(String path, String name, {String? kind, int? seconds}) async {
+    final local = await _keep(path, name);
+    final size = await File(local).length();
+    final k = kind ?? _kindOf(name);
+    final label = switch (k) {
+      'image' => _ar() ? '📷 صورة' : '📷 Photo',
+      'audio' => _ar() ? '🎤 رسالة صوتية' : '🎤 Voice message',
+      'video' => _ar() ? '🎬 فيديو' : '🎬 Video',
+      _ => '📎 $name',
+    };
+    await Repo.instance.sendMessage(_peerId, '', label,
+        attachment: {'kind': k, 'name': name, 'path': local, 'size': size, if (seconds != null) 'seconds': seconds});
+    await _refresh();
+    unawaited(SyncEngine.instance.syncNow());
+  }
+
+  Future<void> _pick(FileType type) async {
+    final r = await FilePicker.platform.pickFiles(type: type);
+    final f = r?.files.single;
+    if (f == null || f.path == null) return;
+    if (f.size > 50 * 1024 * 1024) {
+      if (mounted) toast(context, _ar() ? 'الملف أكبر من 50 ميغابايت' : 'File is larger than 50 MB', error: true);
+      return;
+    }
+    await _sendFile(f.path!, f.name);
+  }
+
+  void _attachMenu() {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: Wrap(children: [
+          ListTile(
+            leading: const CircleAvatar(backgroundColor: Color(0xFF7C3AED), child: Icon(Icons.image_rounded, color: Colors.white)),
+            title: Text(_ar() ? 'صورة' : 'Photo'),
+            onTap: () {
+              Navigator.pop(c);
+              _pick(FileType.image);
+            },
+          ),
+          ListTile(
+            leading: const CircleAvatar(backgroundColor: Color(0xFFDC2626), child: Icon(Icons.videocam_rounded, color: Colors.white)),
+            title: Text(_ar() ? 'فيديو' : 'Video'),
+            onTap: () {
+              Navigator.pop(c);
+              _pick(FileType.video);
+            },
+          ),
+          ListTile(
+            leading: const CircleAvatar(backgroundColor: Color(0xFF2563EB), child: Icon(Icons.insert_drive_file_rounded, color: Colors.white)),
+            title: Text(_ar() ? 'ملف (PDF، Word، Excel، أي نوع)' : 'Document (any type)'),
+            onTap: () {
+              Navigator.pop(c);
+              _pick(FileType.any);
+            },
+          ),
+          ListTile(
+            leading: const CircleAvatar(backgroundColor: Color(0xFFF59E0B), child: Icon(Icons.audio_file_rounded, color: Colors.white)),
+            title: Text(_ar() ? 'ملف صوتي' : 'Audio file'),
+            onTap: () {
+              Navigator.pop(c);
+              _pick(FileType.audio);
+            },
+          ),
+        ]),
+      ),
+    );
+  }
+
+  Future<void> _startRecording() async {
+    if (!await _rec.hasPermission()) {
+      if (mounted) toast(context, _ar() ? 'اسمح للتطبيق باستخدام الميكروفون' : 'Allow microphone access', error: true);
+      return;
+    }
+    final dir = await getTemporaryDirectory();
+    final path = p.join(dir.path, 'voice_${DateTime.now().millisecondsSinceEpoch}.m4a');
+    await _rec.start(const RecordConfig(encoder: AudioEncoder.aacLc, bitRate: 48000, sampleRate: 22050), path: path);
+    setState(() {
+      _recording = true;
+      _recStart = DateTime.now();
+    });
+    _recTick = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  Future<void> _stopRecording({required bool send}) async {
+    _recTick?.cancel();
+    final path = await _rec.stop();
+    final secs = _recStart == null ? 0 : DateTime.now().difference(_recStart!).inSeconds;
+    setState(() => _recording = false);
+    if (send && path != null && secs >= 1) {
+      await _sendFile(path, p.basename(path), kind: 'audio', seconds: secs);
+    }
+  }
+
+  Future<void> _togglePlay(Map<String, dynamic> m, String path) async {
+    if (_playing == m['id']) {
+      await _player.stop();
+      setState(() => _playing = null);
+      return;
+    }
+    await _player.stop();
+    await _player.play(DeviceFileSource(path));
+    setState(() => _playing = m['id'] as String);
+  }
+
+  Widget _attachmentView(Map<String, dynamic> m, bool mine) {
+    final a = Map<String, dynamic>.from(m['attachment'] as Map);
+    final path = '${a['path'] ?? ''}';
+    final exists = path.isNotEmpty && File(path).existsSync();
+    final fg = mine ? Colors.white : null;
+    if (!exists) {
+      return Text(_ar() ? '📎 ${a['name']} (غير متوفر على هذا الجهاز)' : '📎 ${a['name']} (not on this device)',
+          style: TextStyle(color: fg, fontStyle: FontStyle.italic));
+    }
+    switch (a['kind']) {
+      case 'image':
+        return GestureDetector(
+          onTap: () => OpenFilex.open(path),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Image.file(File(path), width: 220, fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Text('📷 ${a['name']}', style: TextStyle(color: fg))),
+          ),
+        );
+      case 'audio':
+        final playing = _playing == m['id'];
+        final secs = (a['seconds'] as num?)?.toInt();
+        return Row(mainAxisSize: MainAxisSize.min, children: [
+          IconButton(
+            onPressed: () => _togglePlay(m, path),
+            icon: Icon(playing ? Icons.stop_circle_rounded : Icons.play_circle_fill_rounded, size: 36, color: fg ?? const Color(0xFF0F8F7E)),
+          ),
+          Icon(Icons.graphic_eq_rounded, color: fg ?? Colors.grey),
+          const SizedBox(width: 6),
+          Text(secs == null ? (_ar() ? 'صوت' : 'Audio') : '${secs ~/ 60}:${(secs % 60).toString().padLeft(2, '0')}',
+              style: TextStyle(color: fg)),
+        ]);
+      default:
+        final size = ((a['size'] as num?) ?? 0) / 1048576;
+        return InkWell(
+          onTap: () async {
+            final r = await OpenFilex.open(path);
+            if (r.type != ResultType.done && mounted) toast(context, r.message, error: true);
+          },
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(a['kind'] == 'video' ? Icons.movie_rounded : Icons.insert_drive_file_rounded, size: 34, color: fg ?? const Color(0xFF2563EB)),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                Text('${a['name']}', maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: fg, fontWeight: FontWeight.w600)),
+                Text('${size.toStringAsFixed(size < 1 ? 2 : 1)} MB', style: TextStyle(color: fg ?? Colors.grey, fontSize: 11)),
+              ]),
+            ),
+          ]),
+        );
+    }
   }
 
   Widget _ticks(Map<String, dynamic> m) {
@@ -300,7 +499,10 @@ class _ChatScreenState extends State<ChatScreen> {
                           child: Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [
                             if ('${m['subject'] ?? ''}'.isNotEmpty)
                               Text('${m['subject']}', style: TextStyle(fontWeight: FontWeight.bold, color: mine ? Colors.white : null)),
-                            Text('${m['body']}', style: TextStyle(color: mine ? Colors.white : null, fontSize: 15)),
+                            if (m['attachment'] is Map)
+                              _attachmentView(m, mine)
+                            else
+                              Text('${m['body']}', style: TextStyle(color: mine ? Colors.white : null, fontSize: 15)),
                             const SizedBox(height: 2),
                             Row(mainAxisSize: MainAxisSize.min, children: [
                               Text(_time(m['created_at'] as String?),
@@ -317,7 +519,34 @@ class _ChatScreenState extends State<ChatScreen> {
             top: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
-              child: Row(children: [
+              child: _recording
+                  ? Row(children: [
+                      IconButton(
+                        tooltip: _ar() ? 'إلغاء' : 'Cancel',
+                        onPressed: () => _stopRecording(send: false),
+                        icon: const Icon(Icons.delete_outline_rounded, color: Colors.red),
+                      ),
+                      const Icon(Icons.fiber_manual_record, color: Colors.red, size: 16),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          '${_ar() ? 'جارٍ التسجيل' : 'Recording'}  ${DateTime.now().difference(_recStart ?? DateTime.now()).inSeconds}s',
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                      FloatingActionButton.small(
+                        heroTag: 'sendvoice',
+                        backgroundColor: const Color(0xFF0F8F7E),
+                        onPressed: () => _stopRecording(send: true),
+                        child: const Icon(Icons.send_rounded, color: Colors.white),
+                      ),
+                    ])
+                  : Row(children: [
+                IconButton(
+                  tooltip: _ar() ? 'إرفاق' : 'Attach',
+                  onPressed: _attachMenu,
+                  icon: const Icon(Icons.attach_file_rounded),
+                ),
                 Expanded(
                   child: TextField(
                     controller: _text,
@@ -337,8 +566,8 @@ class _ChatScreenState extends State<ChatScreen> {
                 FloatingActionButton.small(
                   heroTag: 'send',
                   backgroundColor: const Color(0xFF0F8F7E),
-                  onPressed: _send,
-                  child: const Icon(Icons.send_rounded, color: Colors.white),
+                  onPressed: _text.text.trim().isEmpty ? _startRecording : _send,
+                  child: Icon(_text.text.trim().isEmpty ? Icons.mic_rounded : Icons.send_rounded, color: Colors.white),
                 ),
               ]),
             ),

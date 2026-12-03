@@ -329,7 +329,7 @@ class Repo {
     return rows;
   }
 
-  Future<void> sendMessage(String recipientId, String subject, String body) async {
+  Future<void> sendMessage(String recipientId, String subject, String body, {Map<String, dynamic>? attachment}) async {
     final id = _uuid.v4();
     final data = <String, dynamic>{
       'id': id,
@@ -338,11 +338,13 @@ class Repo {
       'recipient_id': recipientId,
       'subject': subject,
       'body': body,
+      if (attachment != null) 'attachment': attachment,
       'created_at': DateTime.now().toIso8601String(),
     };
     await _db.db.transaction((tx) async {
       await _db.putRecord('message', data, localStatus: _ls, tx: tx);
-      await _enqueue(tx, 'message', id, null, {'recipient_id': recipientId, 'subject': subject, 'body': body});
+      await _enqueue(tx, 'message', id, null,
+          {'recipient_id': recipientId, 'subject': subject, 'body': body, if (attachment != null) 'attachment': attachment});
     });
     await logActivity('message', subject);
     _changed();

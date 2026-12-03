@@ -3,6 +3,8 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- lets the in-app updater hand a downloaded update to Android's installer -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- voice messages in the chat -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- usesCleartextTraffic allows testing against a LAN/demo server over http.
          Production deployments must use https (see docs/SECURITY.md). -->
     <application
