@@ -21,7 +21,6 @@ import 'students_screen.dart';
 import 'submissions_screen.dart';
 import 'sync_center_screen.dart';
 import 'team_screen.dart';
-import 'ticker_bar.dart';
 import 'timetable_screen.dart';
 import 'widgets.dart';
 
@@ -126,7 +125,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           drawer: AppDrawer(onOpen: _open),
           bottomNavigationBar: const SafeArea(top: false, child: QuoteTicker()),
-          bottomNavigationBar: const TickerBar(),
           body: RefreshIndicator(
             onRefresh: () => SyncEngine.instance.syncNow(),
             child: ListView(padding: EdgeInsets.zero, children: [

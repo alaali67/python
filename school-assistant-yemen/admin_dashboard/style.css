@@ -74,18 +74,6 @@ body{background:var(--bg) url("bg.jpg") left center/cover fixed no-repeat}
 .btn{border-radius:10px;box-shadow:0 2px 6px rgba(15,143,126,.25)}
 @media (max-width:900px){body{background-position:left top}}
 
-/* ---------- moving phrases strip ---------- */
-.ticker{position:fixed;bottom:0;left:0;right:0;height:40px;overflow:hidden;z-index:30;cursor:pointer;
-  background:linear-gradient(90deg,#0f2547,#0f5f6e,#0f8f7e);border-top:2px solid var(--gold);direction:rtl}
-.ticker-track{display:inline-flex;white-space:nowrap;height:100%;align-items:center;animation:tick 90s linear infinite}
-.ticker.paused .ticker-track{animation-play-state:paused}
-.ticker span{color:#fff;font-weight:600;padding:0 26px}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
-body{padding-bottom:40px}
-.side{height:calc(100vh - 40px)}
-@media print{.ticker{display:none!important}}
-@media (prefers-reduced-motion:reduce){.ticker-track{animation-duration:240s}}
-
 /* ---------- moving quotes bar ---------- */
 .ticker{position:fixed;bottom:0;inset-inline:0;height:42px;display:flex;align-items:center;z-index:30;
   background:linear-gradient(90deg,#0f8f7e,#123a5e 45%,#0f2547);border-top:2px solid var(--gold);color:#fff;font-weight:600}
@@ -96,4 +84,6 @@ body{padding-bottom:40px}
 .ticker-track span{padding:0 4px}.ticker-track b{color:#e2c25a;padding:0 18px;font-weight:400}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
 .content{padding-bottom:64px}
+.side{height:calc(100vh - 42px)}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation-duration:240s}}
 @media print{.ticker{display:none!important}}
