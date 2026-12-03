@@ -58,14 +58,31 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final st = AppSettings.instance;
     final insecure = _server.text.trim().startsWith('http://');
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      body: SafeArea(
+      body: Container(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: const AssetImage('assets/bg.jpg'),
+            fit: BoxFit.cover,
+            alignment: Alignment.centerLeft,
+            colorFilter: dark ? ColorFilter.mode(Colors.black.withValues(alpha: 0.55), BlendMode.darken) : null,
+          ),
+        ),
+        child: SafeArea(
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 460),
-              child: Form(
+              child: Card(
+                elevation: 8,
+                shadowColor: Colors.black26,
+                color: dark ? const Color(0xEE151F2E) : const Color(0xF2FFFFFF),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+                child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Form(
                 key: _form,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   // language choice is the very first thing on the entrance screen
@@ -195,9 +212,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ]),
               ),
+              ),
+              ),
             ),
           ),
         ),
+      ),
       ),
     );
   }

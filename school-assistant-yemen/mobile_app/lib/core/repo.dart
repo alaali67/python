@@ -99,6 +99,35 @@ class Repo {
 
   void _changed() => onLocalChange?.call();
 
+  /// Records what a user did (shown to the administration in «فريق المدرسة والنشاط»).
+  Future<void> logActivity(String action, String detail) async {
+    await _db.putRecord('activity', {
+      'id': _uuid.v4(),
+      'school_id': sid,
+      'user_id': _s.userId,
+      'user_name': _s.user?['full_name'],
+      'role': _s.role,
+      'action': action,
+      'detail': detail,
+      'created_at': DateTime.now().toIso8601String(),
+    });
+    await _db.setKv('last_seen_${_s.userId}', DateTime.now().toIso8601String());
+  }
+
+  Future<List<Map<String, dynamic>>> activity({String? userId}) async {
+    var rows = await _db.records('activity', schoolId: sid);
+    if (userId != null) rows = rows.where((r) => r['user_id'] == userId).toList();
+    rows.sort((a, b) => ((b['created_at'] ?? '') as String).compareTo((a['created_at'] ?? '') as String));
+    return rows;
+  }
+
+  Future<DateTime?> lastSeen(String userId) async {
+    final v = await _db.getKv('last_seen_$userId');
+    return v == null ? null : DateTime.tryParse(v);
+  }
+
+  Future<void> touchPresence() async => _db.setKv('last_seen_${_s.userId}', DateTime.now().toIso8601String());
+
   // ---------------------------------------------------------------- attendance
   Future<Map<String, Map<String, dynamic>>> attendance(String classId, String subjectId, String day) async {
     final rows = await _db.records('attendance', schoolId: sid, classId: classId, refId: subjectId, day: day);
@@ -129,6 +158,7 @@ class Repo {
         await _enqueue(tx, 'attendance', id, old?['version'] as int?, Map<String, dynamic>.from(data)..remove('version'));
       }
     });
+    await logActivity('attendance', '${statuses.length} طالب — $day');
     _changed();
   }
 
@@ -156,6 +186,7 @@ class Repo {
       await _db.putRecord('exam', data, localStatus: _ls, tx: tx);
       await _enqueue(tx, 'exam', id, null, data);
     });
+    await logActivity('exam', name);
     _changed();
     return id;
   }
@@ -192,6 +223,7 @@ class Repo {
         await _enqueue(tx, 'mark', id, old?['version'] as int?, Map<String, dynamic>.from(data)..remove('version'));
       }
     });
+    await logActivity('marks', '${rows.length} درجة');
     _changed();
   }
 
@@ -243,6 +275,7 @@ class Repo {
       }
       await _enqueue(tx, 'submission', id, null, {'kind': kind, 'ref_id': refId, 'title': title, 'note': note});
     });
+    await logActivity('submission', title);
     _changed();
   }
 
@@ -278,6 +311,7 @@ class Repo {
         'content': data['content'],
       });
     });
+    await logActivity('plan', '${plan['title'] ?? ''}');
     _changed();
     return id;
   }
@@ -310,6 +344,7 @@ class Repo {
       await _db.putRecord('message', data, localStatus: _ls, tx: tx);
       await _enqueue(tx, 'message', id, null, {'recipient_id': recipientId, 'subject': subject, 'body': body});
     });
+    await logActivity('message', subject);
     _changed();
   }
 
@@ -395,5 +430,6 @@ extension DemoReview on Repo {
         'created_at': DateTime.now().toIso8601String(),
       }, tx: tx);
     });
+    await logActivity(action == 'approve' ? 'approved' : 'returned', '${s['title']}');
   }
 }

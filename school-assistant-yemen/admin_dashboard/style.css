@@ -58,3 +58,18 @@ input.mark{width:90px}
   .print-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}
   .sign{display:flex;justify-content:space-between;margin-top:40px}
 }
+
+/* ---------- artwork background (desktop & phone browsers) ---------- */
+body{background:var(--bg) url("bg.jpg") left center/cover fixed no-repeat}
+[data-theme=dark] body{background-image:linear-gradient(rgba(10,16,28,.78),rgba(10,16,28,.78)),url("bg.jpg")}
+@media (prefers-color-scheme:dark){[data-theme=auto] body{background-image:linear-gradient(rgba(10,16,28,.78),rgba(10,16,28,.78)),url("bg.jpg")}}
+.main{background:linear-gradient(90deg,rgba(255,255,255,.0),rgba(255,255,255,.35))}
+.topbar{background:rgba(255,255,255,.82);backdrop-filter:blur(6px)}
+[data-theme=dark] .topbar{background:rgba(21,31,46,.85)}
+.login{margin:8vh auto;max-width:440px;background:rgba(255,255,255,.93);border-radius:22px;padding:26px;box-shadow:0 18px 50px rgba(15,37,71,.25)}
+[data-theme=dark] .login{background:rgba(21,31,46,.93)}
+.side{background:linear-gradient(180deg,#0f2547,#123a5e 70%,#0f8f7e)}
+.card,.stat,.tablewrap{box-shadow:0 4px 16px rgba(15,37,71,.06);border-radius:14px}
+.stat{border-top:0;border-inline-start:4px solid var(--teal)}
+.btn{border-radius:10px;box-shadow:0 2px 6px rgba(15,143,126,.25)}
+@media (max-width:900px){body{background-position:left top}}
