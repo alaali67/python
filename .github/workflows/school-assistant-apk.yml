@@ -38,14 +38,18 @@ jobs:
             -dname "CN=School Assistant, O=School Assistant Yemen, C=YE"
       - run: bash android_overrides/apply.sh
       - run: flutter pub get
-      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
-        continue-on-error: true
+      - name: Static analysis (errors are reported as annotations)
+        run: |
+          flutter analyze --no-fatal-infos --no-fatal-warnings > analyze.txt 2>&1 || true
+          grep -E "^ *error " analyze.txt | head -40 | sed 's/^ */::error::/' || true
       - run: flutter test
         continue-on-error: true
       - name: Build APK
         run: |
+          set -o pipefail
           flutter build apk --release --build-number=${{ github.run_number }} --build-name=1.0.${{ github.run_number }} \
-            --dart-define=BUILD_NUMBER=${{ github.run_number }} --dart-define=DEMO=${{ vars.DEMO_MODE || 'true' }}
+            --dart-define=BUILD_NUMBER=${{ github.run_number }} --dart-define=DEMO=${{ vars.DEMO_MODE || 'true' }} 2>&1 | tee build.log || {
+            grep -E "Error|error:" build.log | head -40 | sed 's/^/::error::/'; exit 1; }
       - name: Sign with the app's permanent key (so updates install over the previous version)
         run: |
           APKSIGNER=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner
