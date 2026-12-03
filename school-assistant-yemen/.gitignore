@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/data/
+deployment/.env
+deployment/backups/
+mobile_app/build/
+mobile_app/.dart_tool/
+mobile_app/android/
+mobile_app/.flutter-plugins*
+*.jks
+*.keystore

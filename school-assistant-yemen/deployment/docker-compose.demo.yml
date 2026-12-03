@@ -1,0 +1,12 @@
+# Local demonstration (fictional data, SQLite, plain http on port 8000). NOT for real student data.
+services:
+  api:
+    build: { context: .., dockerfile: backend/Dockerfile }
+    environment:
+      APP_ENV: development
+      DEMO_MODE: "true"
+      DATABASE_URL: sqlite:////data/demo.db
+      SECRET_KEY: demo-only-not-secret
+      AUTO_CREATE_TABLES: "true"
+    ports: ["8000:8000"]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000

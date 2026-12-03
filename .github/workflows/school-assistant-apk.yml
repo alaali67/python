@@ -1,0 +1,39 @@
+name: School Assistant APK
+
+on:
+  push:
+    branches: [school-assistant-apk]
+    paths: ["school-assistant-yemen/**", ".github/workflows/school-assistant-apk.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: school-assistant-yemen/mobile_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: "3.29.3", cache: true }
+      - run: bash android_overrides/apply.sh
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        continue-on-error: true
+      - run: flutter test
+        continue-on-error: true
+      - run: flutter build apk --release
+      - name: Publish APK as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk school-assistant-test-build.apk
+          TAG=school-assistant-apk-${{ github.run_number }}
+          gh release create "$TAG" school-assistant-test-build.apk --target "${{ github.sha }}" \
+            --title "School Assistant APK (test build ${{ github.run_number }})" \
+            --notes "Debug-signed test build of the School Administration Assistant app." --prerelease
