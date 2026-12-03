@@ -153,10 +153,17 @@ function render() {
     <select onchange="setTheme(this.value)">${["auto", "light", "dark"].map((x) => `<option value="${x}" ${S.theme === x ? "selected" : ""}>${t(x)}</option>`).join("")}</select>
     <select onchange="setFs(this.value)" title="${t("fontsize")}">${[13, 15, 17, 19].map((x) => `<option ${String(x) === S.fs ? "selected" : ""}>${x}</option>`).join("")}</select>
     <button class="btn sec sm" onclick="toggleLang()">${t("lang")}</button><button class="btn sec sm" onclick="logout()">${t("logout")}</button></div></div>
-    <div class="content" id="page"><p class="muted">${t("loading")}</p></div></div></div><div class="print-area" id="print"></div>`;
+    <div class="content" id="page"><p class="muted">${t("loading")}</p></div></div></div><div class="print-area" id="print"></div>${tickerHtml()}`;
   app.querySelectorAll("button.nav").forEach((b) => (b.onclick = () => { S.page = b.dataset.p; render(); }));
   const sel = $("#schoolSel"); if (sel) sel.onchange = () => { S.schoolId = sel.value; localStorage.setItem("sid", S.schoolId); S.cache = {}; render(); };
   guard(() => PAGES[S.page]($("#page")));
+}
+const QUOTES = ["بالعلم نرتقي، وبالإتقان نبني.", "تعلّم اليوم، لتصنع الغد.", "العلم بداية كل نهضة.", "ازرع معرفةً، واترك أثرًا.",
+  "ثمرة العلم حُسن العمل.", "الإدارة أمانة، والقيادة قدوة.", "خطّط بوعي، وأنجز بإتقان.", "وضوح الأهداف يُحسن توجيه الجهود.",
+  "بالعدل تُبنى الثقة.", "حُسن التدبير مفتاح الإنجاز.", "عِلمٌ ينير، وإدارةٌ تُثمر.", "نعلّم بإخلاص، ونقود بحكمة."];
+function tickerHtml() {
+  const seq = QUOTES.map((q) => `<span>${esc(q)}</span><b>✦</b>`).join("");
+  return `<div class="ticker" title="إيقاف مؤقت عند المرور"><i>📖</i><div class="ticker-view"><div class="ticker-track">${seq}${seq}</div></div></div>`;
 }
 const reload = () => guard(() => PAGES[S.page]($("#page")));
 
