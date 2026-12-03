@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:http/http.dart' as http;
 import 'package:open_filex/open_filex.dart';
 import 'package:path/path.dart' as p;
@@ -12,6 +14,61 @@ class Updater {
   static const int currentBuild = int.fromEnvironment('BUILD_NUMBER', defaultValue: 0);
   static const String repo = String.fromEnvironment('UPDATE_REPO', defaultValue: 'alaali67/python');
   static const String tagPrefix = 'school-assistant-apk-';
+
+  /// Set when a newer version has been downloaded in the background and is ready to install.
+  static final ValueNotifier<ReadyUpdate?> ready = ValueNotifier<ReadyUpdate?>(null);
+  static DateTime? _lastAuto;
+  static bool _busy = false;
+
+  /// Called after every successful sync: quietly checks (at most every 30 minutes) and,
+  /// if a newer version exists, downloads it in the background so installing takes one tap.
+  static Future<void> autoUpdate() async {
+    if (_busy || ready.value != null) return;
+    if (_lastAuto != null && DateTime.now().difference(_lastAuto!).inMinutes < 30) return;
+    _busy = true;
+    _lastAuto = DateTime.now();
+    try {
+      final u = await check();
+      if (u == null) return;
+      final f = await _download(u, (_) {});
+      if (f != null) ready.value = ReadyUpdate(u, f);
+    } finally {
+      _busy = false;
+    }
+  }
+
+  static Future<String?> install(ReadyUpdate r) async {
+    final res = await OpenFilex.open(r.path, type: 'application/vnd.android.package-archive');
+    return res.type == ResultType.done ? null : res.message;
+  }
+
+  static Future<String?> _download(UpdateInfo u, void Function(double) onProgress) async {
+    final dir = await getTemporaryDirectory();
+    final file = File(p.join(dir.path, 'update-${u.build}.apk'));
+    if (await file.exists() && u.size > 0 && await file.length() == u.size) return file.path;
+    final client = http.Client();
+    try {
+      final resp = await client.send(http.Request('GET', Uri.parse(u.url))).timeout(const Duration(seconds: 60));
+      if (resp.statusCode != 200) return null;
+      final total = resp.contentLength ?? u.size;
+      final part = File('${file.path}.part');
+      final sink = part.openWrite();
+      var got = 0;
+      await for (final chunk in resp.stream) {
+        sink.add(chunk);
+        got += chunk.length;
+        if (total > 0) onProgress(got / total);
+      }
+      await sink.close();
+      if (await file.exists()) await file.delete();
+      await part.rename(file.path);
+      return file.path;
+    } catch (_) {
+      return null;
+    } finally {
+      client.close();
+    }
+  }
 
   static Future<UpdateInfo?> check() async {
     try {
@@ -40,31 +97,18 @@ class Updater {
     }
   }
 
-  /// Downloads the APK and opens Android's installer.
+  /// Downloads the APK (with progress) and opens Android's installer.
   static Future<String?> downloadAndInstall(UpdateInfo u, void Function(double) onProgress) async {
-    final dir = await getTemporaryDirectory();
-    final file = File(p.join(dir.path, 'update-${u.build}.apk'));
-    final client = http.Client();
-    try {
-      final resp = await client.send(http.Request('GET', Uri.parse(u.url))).timeout(const Duration(seconds: 60));
-      if (resp.statusCode != 200) return 'تعذر التنزيل (${resp.statusCode})';
-      final total = resp.contentLength ?? u.size;
-      final sink = file.openWrite();
-      var got = 0;
-      await for (final chunk in resp.stream) {
-        sink.add(chunk);
-        got += chunk.length;
-        if (total > 0) onProgress(got / total);
-      }
-      await sink.close();
-    } catch (e) {
-      return 'تعذر التنزيل: تحقق من الاتصال بالإنترنت';
-    } finally {
-      client.close();
-    }
-    final r = await OpenFilex.open(file.path, type: 'application/vnd.android.package-archive');
-    return r.type == ResultType.done ? null : r.message;
+    final path = await _download(u, onProgress);
+    if (path == null) return 'تعذر التنزيل: تحقق من الاتصال بالإنترنت';
+    return install(ReadyUpdate(u, path));
   }
+}
+
+class ReadyUpdate {
+  final UpdateInfo info;
+  final String path;
+  ReadyUpdate(this.info, this.path);
 }
 
 class UpdateInfo {

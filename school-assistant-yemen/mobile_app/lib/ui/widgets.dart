@@ -247,26 +247,38 @@ Future<void> checkForUpdate(BuildContext context, {bool manual = false}) async {
   }
 }
 
-/// Runs the update check once per app launch, shortly after the dashboard opens.
-class UpdateCheckOnce extends StatefulWidget {
+/// Shows a banner as soon as an update has been downloaded in the background.
+class UpdateCheckOnce extends StatelessWidget {
   const UpdateCheckOnce({super.key});
-  static bool _done = false;
-  @override
-  State<UpdateCheckOnce> createState() => _UpdateCheckOnceState();
-}
 
-class _UpdateCheckOnceState extends State<UpdateCheckOnce> {
   @override
-  void initState() {
-    super.initState();
-    if (!UpdateCheckOnce._done) {
-      UpdateCheckOnce._done = true;
-      Future.delayed(const Duration(seconds: 3), () {
-        if (mounted) checkForUpdate(context);
-      });
-    }
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<ReadyUpdate?>(
+      valueListenable: Updater.ready,
+      builder: (context, r, _) {
+        if (r == null) return const SizedBox.shrink();
+        final ar = AppSettings.instance.isArabic;
+        return Card(
+          margin: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+          color: const Color(0xFF0F8F7E),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          child: ListTile(
+            leading: const Icon(Icons.system_update_rounded, color: Colors.white),
+            title: Text(ar ? 'تحديث جديد جاهز (${r.info.build})' : 'Update ready (${r.info.build})',
+                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            subtitle: Text(ar ? 'تم تنزيله تلقائيًا. بياناتك لن تُحذف.' : 'Downloaded automatically. Your data is kept.',
+                style: const TextStyle(color: Colors.white70)),
+            trailing: FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: const Color(0xFF0F2547)),
+              onPressed: () async {
+                final err = await Updater.install(r);
+                if (err != null && context.mounted) toast(context, err, error: true);
+              },
+              child: Text(ar ? 'تثبيت' : 'Install'),
+            ),
+          ),
+        );
+      },
+    );
   }
-
-  @override
-  Widget build(BuildContext context) => const SizedBox.shrink();
 }

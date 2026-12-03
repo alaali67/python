@@ -9,6 +9,7 @@ import 'local_db.dart';
 import 'logic.dart';
 import 'repo.dart';
 import 'session.dart';
+import 'updater.dart';
 
 enum NetState { unknown, online, offline }
 
@@ -77,6 +78,7 @@ class SyncEngine extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> syncNow() async {
     final s = Session.instance;
     if (syncing || !s.isLoggedIn) return;
+    unawaited(Updater.autoUpdate()); // app updates arrive with synchronization whenever online
     if (s.demo) {
       // test mode: everything stays on the phone, nothing to send
       net = NetState.online;

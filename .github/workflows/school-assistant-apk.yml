@@ -21,11 +21,21 @@ jobs:
         with: { distribution: temurin, java-version: "17" }
       - uses: subosito/flutter-action@v2
         with: { channel: stable, flutter-version: "3.29.3", cache: true }
-      - name: Reuse the same private signing key for every build (lets in-app updates install)
+      - name: Restore the app's private signing key (kept only in this repo's private build cache)
+        id: signkey
         uses: actions/cache@v4
         with:
-          path: ~/.android/debug.keystore
-          key: school-assistant-signing-key-v1
+          path: ~/school-signing
+          key: school-assistant-signing-v2
+      - name: Create the signing key once (first build only)
+        if: steps.signkey.outputs.cache-hit != 'true'
+        working-directory: .
+        run: |
+          mkdir -p ~/school-signing
+          openssl rand -hex 24 > ~/school-signing/pass.txt
+          keytool -genkeypair -keystore ~/school-signing/release.jks -alias school -keyalg RSA -keysize 2048 \
+            -validity 10000 -storepass "$(cat ~/school-signing/pass.txt)" -keypass "$(cat ~/school-signing/pass.txt)" \
+            -dname "CN=School Assistant, O=School Assistant Yemen, C=YE"
       - run: bash android_overrides/apply.sh
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
@@ -36,6 +46,13 @@ jobs:
         run: |
           flutter build apk --release --build-number=${{ github.run_number }} --build-name=1.0.${{ github.run_number }} \
             --dart-define=BUILD_NUMBER=${{ github.run_number }} --dart-define=DEMO=${{ vars.DEMO_MODE || 'true' }}
+      - name: Sign with the app's permanent key (so updates install over the previous version)
+        run: |
+          APKSIGNER=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner
+          PASS=$(cat ~/school-signing/pass.txt)
+          "$APKSIGNER" sign --ks ~/school-signing/release.jks --ks-key-alias school --ks-pass "pass:$PASS" --key-pass "pass:$PASS" \
+            build/app/outputs/flutter-apk/app-release.apk
+          "$APKSIGNER" verify --print-certs build/app/outputs/flutter-apk/app-release.apk | grep -i sha-256
       - name: Publish APK as a release
         env:
           GH_TOKEN: ${{ github.token }}
