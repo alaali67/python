@@ -32,3 +32,6 @@ flutter test
 flutter build apk --release --dart-define=API_URL=https://school.example.org
 # output: build/app/outputs/flutter-apk/app-release.apk
 ```
+
+## Updates
+Every push to the `school-assistant-apk` branch publishes a new numbered release. Installed apps check for it during synchronization, download it in the background and show «تحديث جديد جاهز» with an Install button. All builds are signed with one permanent private key held in the repository's private Actions cache (created on build 4), so each update installs over the previous version.
