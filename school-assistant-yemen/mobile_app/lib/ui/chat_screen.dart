@@ -11,6 +11,7 @@ import 'package:record/record.dart';
 import 'package:uuid/uuid.dart';
 
 import '../core/api.dart';
+import '../core/local_db.dart';
 import '../core/repo.dart';
 import '../core/session.dart';
 import '../core/settings.dart';
@@ -185,6 +186,8 @@ class _ChatScreenState extends State<ChatScreen> {
   DateTime? _recStart;
   Timer? _recTick;
   String? _playing;
+  final Set<String> _downloading = {};
+  final Set<String> _failed = {};
 
   @override
   void initState() {
@@ -363,14 +366,67 @@ class _ChatScreenState extends State<ChatScreen> {
     setState(() => _playing = m['id'] as String);
   }
 
+  /// Fetches a received file from the server once and keeps it on the phone for offline use.
+  Future<void> _fetch(Map<String, dynamic> m) async {
+    final a = Map<String, dynamic>.from(m['attachment'] as Map);
+    final fid = a['file_id'] as String?;
+    if (fid == null || _downloading.contains(fid) || Session.instance.demo) return;
+    setState(() => _downloading.add(fid));
+    try {
+      final dir = Directory(p.join((await getApplicationDocumentsDirectory()).path, 'chat'));
+      if (!await dir.exists()) await dir.create(recursive: true);
+      final target = File(p.join(dir.path, '${fid}_${a['name']}'));
+      await Api.instance.download('/api/schools/${Session.instance.schoolId}/files/$fid', target);
+      final rec = Map<String, dynamic>.from(m)..remove('_local_status');
+      await LocalDb.instance.putRecord('message', {...rec, 'attachment': {...a, 'path': target.path}});
+    } catch (_) {
+      _failed.add(fid); // no automatic retry loop; the user can tap to try again
+    } finally {
+      if (mounted) setState(() => _downloading.remove(fid));
+    }
+    await _refresh();
+  }
+
   Widget _attachmentView(Map<String, dynamic> m, bool mine) {
     final a = Map<String, dynamic>.from(m['attachment'] as Map);
     final path = '${a['path'] ?? ''}';
     final exists = path.isNotEmpty && File(path).existsSync();
     final fg = mine ? Colors.white : null;
     if (!exists) {
-      return Text(_ar() ? '📎 ${a['name']} (غير متوفر على هذا الجهاز)' : '📎 ${a['name']} (not on this device)',
-          style: TextStyle(color: fg, fontStyle: FontStyle.italic));
+      final fid = a['file_id'] as String?;
+      final busy = fid != null && _downloading.contains(fid);
+      final small = ((a['size'] as num?) ?? 0) < 8 * 1024 * 1024;
+      if (fid != null && small && !busy && !_failed.contains(fid)) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _fetch(m)); // auto-download small files
+      }
+      final icon = switch (a['kind']) {
+        'image' => Icons.image_rounded,
+        'audio' => Icons.mic_rounded,
+        'video' => Icons.movie_rounded,
+        _ => Icons.insert_drive_file_rounded,
+      };
+      return InkWell(
+        onTap: fid == null
+            ? null
+            : () {
+                _failed.remove(fid);
+                _fetch(m);
+              },
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          busy
+              ? SizedBox(width: 26, height: 26, child: CircularProgressIndicator(strokeWidth: 2, color: fg))
+              : Icon(fid == null ? icon : Icons.download_rounded, color: fg ?? const Color(0xFF0F8F7E), size: 28),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              fid == null
+                  ? (_ar() ? '${a['name']} (لم يُرسل بعد)' : '${a['name']} (not sent yet)')
+                  : '${a['name']}  •  ${(((a['size'] as num?) ?? 0) / 1048576).toStringAsFixed(1)} MB',
+              style: TextStyle(color: fg),
+            ),
+          ),
+        ]),
+      );
     }
     switch (a['kind']) {
       case 'image':

@@ -48,6 +48,9 @@ class Api {
   Future<dynamic> post(String path, Object? body, {Duration timeout = const Duration(seconds: 60)}) =>
       _send(() => _client.post(_uri(path), headers: _headers(), body: jsonEncode(body)).timeout(timeout));
 
+  Future<dynamic> delete(String path) =>
+      _send(() => _client.delete(_uri(path), headers: _headers()).timeout(const Duration(seconds: 40)));
+
   Future<dynamic> _send(Future<http.Response> Function() call, {bool retried = false}) async {
     http.Response r;
     try {
@@ -88,6 +91,14 @@ class Api {
     } catch (_) {
       return null;
     }
+  }
+
+  /// Uploads a chat attachment; returns the server file id.
+  Future<String> upload(String schoolId, String recipientId, File file, String name, String mime) async {
+    final uri = _uri('/api/schools/$schoolId/files', {'recipient_id': recipientId, 'name': name});
+    final h = _headers(json: false)..['Content-Type'] = mime;
+    final data = await _send(() async => _client.post(uri, headers: h, body: await file.readAsBytes()).timeout(const Duration(minutes: 5)));
+    return (data as Map)['file_id'] as String;
   }
 
   /// True only if the real server answers (not just "Wi-Fi connected").

@@ -6,6 +6,7 @@ import '../core/session.dart';
 import '../core/settings.dart';
 import '../core/strings.dart';
 import '../core/sync_engine.dart';
+import 'admin_setup_screen.dart';
 import 'approvals_screen.dart';
 import 'attendance_screen.dart';
 import 'chat_screen.dart';
@@ -60,6 +61,8 @@ List<Shortcut> shortcutsFor(Session s) {
   return [
     if (s.can('submissions.review'))
       Shortcut('approvals', Icons.task_alt_rounded, const Color(0xFF0F8F7E), () => const ApprovalsScreen()),
+    if (s.can('users.manage') && !s.demo)
+      Shortcut('setup', Icons.admin_panel_settings_rounded, const Color(0xFF0F2547), () => const AdminSetupScreen()),
     Shortcut('team', Icons.diversity_3_rounded, const Color(0xFF2563EB), () => const TeamScreen()),
     Shortcut('chat', Icons.forum_rounded, const Color(0xFF0891B2), () => const ChatListScreen()),
     if (s.can('students.view')) Shortcut('my_students', Icons.groups_rounded, const Color(0xFF7C3AED), () => const StudentsScreen()),
@@ -73,7 +76,13 @@ List<Shortcut> shortcutsFor(Session s) {
 }
 
 String labelOf(String key) =>
-    key == 'team' ? teamLabel() : (key == 'chat' ? (AppSettings.instance.isArabic ? 'الدردشة' : 'Chat') : tr(key));
+    key == 'team'
+        ? teamLabel()
+        : key == 'chat'
+            ? (AppSettings.instance.isArabic ? 'الدردشة' : 'Chat')
+            : key == 'setup'
+                ? (AppSettings.instance.isArabic ? 'إدارة المدرسة' : 'School setup')
+                : tr(key);
 
 String roleName(String r) {
   if (!AppSettings.instance.isArabic) return r.replaceAll('_', ' ');

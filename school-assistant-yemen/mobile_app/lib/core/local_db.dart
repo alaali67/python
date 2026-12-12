@@ -111,7 +111,22 @@ class LocalDb {
   }
 
   Future<void> putRecord(String entity, Map<String, dynamic> m, {String localStatus = 'synced', DatabaseExecutor? tx}) async {
-    await (tx ?? db).insert('records', _row(entity, m, localStatus), conflictAlgorithm: ConflictAlgorithm.replace);
+    final ex = tx ?? db;
+    if (entity == 'message') m = await _keepLocalFile(ex, m);
+    await ex.insert('records', _row(entity, m, localStatus), conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
+  /// The server copy of a chat message never carries this phone's file path: keep it.
+  Future<Map<String, dynamic>> _keepLocalFile(DatabaseExecutor ex, Map<String, dynamic> m) async {
+    final att = m['attachment'];
+    if (att is! Map || att['path'] != null) return m;
+    final old = await ex.query('records', columns: ['data'], where: "entity = 'message' AND id = ?", whereArgs: [m['id']]);
+    if (old.isEmpty) return m;
+    final oldAtt = (jsonDecode(old.first['data'] as String) as Map)['attachment'];
+    if (oldAtt is Map && oldAtt['path'] != null) {
+      return {...m, 'attachment': {...Map<String, dynamic>.from(att), 'path': oldAtt['path']}};
+    }
+    return m;
   }
 
   /// Server data never overwrites a record that still has unsent local changes.
@@ -125,7 +140,7 @@ class LocalDb {
         final ls = existing.first['local_status'] as String?;
         if (ls == 'pending' || ls == 'rejected' || ls == 'conflict') continue;
       }
-      await ex.insert('records', _row(entity, m, 'synced'), conflictAlgorithm: ConflictAlgorithm.replace);
+      await putRecord(entity, m, tx: ex);
     }
   }
 

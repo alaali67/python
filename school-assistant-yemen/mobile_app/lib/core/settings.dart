@@ -7,7 +7,8 @@ class AppSettings extends ChangeNotifier {
   static final AppSettings instance = AppSettings._();
 
   /// Change this default (or pass --dart-define=API_URL=...) when the central server is deployed.
-  static const String defaultServer = String.fromEnvironment('API_URL', defaultValue: 'https://');
+  static const String defaultServer =
+      String.fromEnvironment('API_URL', defaultValue: 'https://xjvwekiiftudynwxgakw.supabase.co/functions/v1/api');
 
   SharedPreferences? _prefs;
   String language = 'ar';
@@ -26,7 +27,8 @@ class AppSettings extends ChangeNotifier {
     final t = _prefs!.getString('theme') ?? 'auto';
     themeMode = t == 'light' ? ThemeMode.light : (t == 'dark' ? ThemeMode.dark : ThemeMode.system);
     fontScale = _prefs!.getDouble('font_scale') ?? 1.0;
-    serverUrl = _prefs!.getString('server_url') ?? defaultServer;
+    final saved = _prefs!.getString('server_url');
+    serverUrl = (saved == null || !saved.contains('.')) ? defaultServer : saved;
   }
 
   Future<void> setLanguage(String lang) async {

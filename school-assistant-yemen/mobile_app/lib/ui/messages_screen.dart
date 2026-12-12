@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/api.dart';
 import '../core/repo.dart';
 import '../core/session.dart';
+import '../core/sync_engine.dart';
 import '../core/strings.dart';
 import 'widgets.dart';
 
@@ -32,11 +33,52 @@ class MessagesScreen extends StatelessWidget {
 
 class _Announcements extends StatelessWidget {
   const _Announcements();
+
+  Future<void> _compose(BuildContext context, VoidCallback reload) async {
+    final title = TextEditingController();
+    final body = TextEditingController();
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tr('announcements')),
+        content: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            TextField(controller: title, decoration: InputDecoration(labelText: tr('title'))),
+            const SizedBox(height: 10),
+            TextField(controller: body, minLines: 4, maxLines: 10, decoration: InputDecoration(labelText: tr('message_body'))),
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('send'))),
+        ],
+      ),
+    );
+    if (ok != true || title.text.trim().isEmpty) return;
+    try {
+      await Api.instance.post('/api/schools/${Session.instance.schoolId}/announcements',
+          {'title': title.text.trim(), 'body': body.text.trim(), 'kind': 'announcement', 'audience': []});
+      await SyncEngine.instance.syncNow();
+      reload();
+    } on ApiException catch (e) {
+      if (context.mounted) toast(context, e.isNetwork ? tr('requires_internet') : e.toString(), error: true);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final canSend = Session.instance.can('announcements.send') && !Session.instance.demo;
     return AsyncView<List<Map<String, dynamic>>>(
       load: Repo.instance.announcements,
-      builder: (context, list, _) => list.isEmpty
+      builder: (context, list, reload) => Scaffold(
+        floatingActionButton: canSend
+            ? FloatingActionButton.extended(
+                heroTag: 'ann',
+                onPressed: () => _compose(context, reload),
+                icon: const Icon(Icons.campaign),
+                label: Text(tr('announcements')))
+            : null,
+        body: list.isEmpty
           ? const EmptyView(icon: Icons.campaign)
           : ListView(padding: const EdgeInsets.all(10), children: [
               for (final a in list)
@@ -60,6 +102,7 @@ class _Announcements extends StatelessWidget {
                   ),
                 ),
             ]),
+      ),
     );
   }
 }

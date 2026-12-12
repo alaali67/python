@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:sqflite/sqflite.dart';
@@ -132,10 +133,11 @@ class SyncEngine extends ChangeNotifier with WidgetsBindingObserver {
     final stats = <String, int>{'accepted': 0, 'rejected': 0, 'conflicts': 0, 'duplicates': 0};
     while (true) {
       final now = DateTime.now().toIso8601String();
-      final batch = await _db.db.query('pending_ops',
+      final batch = List<Map<String, Object?>>.of(await _db.db.query('pending_ops',
           where: "status IN ('pending','failed') AND (next_attempt_at IS NULL OR next_attempt_at <= ?)",
-          whereArgs: [now], orderBy: 'seq', limit: 100);
+          whereArgs: [now], orderBy: 'seq', limit: 100));
       if (batch.isEmpty) break;
+      await _uploadAttachments(batch);
       final ids = batch.map((r) => r['op_id'] as String).toList();
       await _db.db.update('pending_ops', {'status': 'sending'},
           where: 'op_id IN (${List.filled(ids.length, '?').join(',')})', whereArgs: ids);
@@ -176,6 +178,27 @@ class SyncEngine extends ChangeNotifier with WidgetsBindingObserver {
       if (batch.length < 100) break;
     }
     return stats;
+  }
+
+  /// Chat files travel separately: upload first, then the message carries only the file id.
+  Future<void> _uploadAttachments(List<Map<String, Object?>> batch) async {
+    for (var i = 0; i < batch.length; i++) {
+      final op = batch[i];
+      if (op['entity'] != 'message') continue;
+      final data = Map<String, dynamic>.from(jsonDecode(op['data'] as String) as Map);
+      final att = data['attachment'];
+      if (att is! Map || att['file_id'] != null) continue;
+      final path = att['path'] as String?;
+      if (path == null || !File(path).existsSync()) continue;
+      final kind = '${att['kind']}';
+      final mime = kind == 'image' ? 'image/jpeg' : kind == 'audio' ? 'audio/mp4' : kind == 'video' ? 'video/mp4' : 'application/octet-stream';
+      final fileId = await Api.instance.upload(op['school_id'] as String, data['recipient_id'] as String, File(path), '${att['name']}', mime);
+      final newAtt = {...Map<String, dynamic>.from(att), 'file_id': fileId};
+      data['attachment'] = newAtt;
+      final enc = jsonEncode(data);
+      await _db.db.update('pending_ops', {'data': enc}, where: 'op_id = ?', whereArgs: [op['op_id']]);
+      batch[i] = {...op, 'data': enc};
+    }
   }
 
   static const _localEntity = {
@@ -269,6 +292,7 @@ class SyncEngine extends ChangeNotifier with WidgetsBindingObserver {
     'timetable': 'timetable',
     'library': 'library',
     'staff': 'staff',
+    'activity': 'activity',
     'years': 'year',
     'terms': 'term',
   };
@@ -306,6 +330,14 @@ class SyncEngine extends ChangeNotifier with WidgetsBindingObserver {
       await tx.insert('kv', {'key': cursorKey, 'value': d['server_time'] as String},
           conflictAlgorithm: ConflictAlgorithm.replace);
     });
+    // presence: when each colleague was last active
+    for (final st in ((d['staff'] as List?) ?? const [])) {
+      final m = st as Map;
+      if (m['last_seen'] != null) {
+        final t = DateTime.tryParse('${m['last_seen']}Z');
+        if (t != null) await _db.setKv('last_seen_${m['id']}', t.toIso8601String());
+      }
+    }
     // keep role/permissions current (e.g. changed by the principal)
     final school = d['school'];
     if (school is Map) {
