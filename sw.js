@@ -1,5 +1,5 @@
 /* نسخة الآيفون: كل الملفات محفوظة على الجهاز فيعمل البرنامج دون إنترنت، وتُستبدل كاملة مع كل إصدار */
-const N="5",C="almaher-"+N,F=["lib/pdf.min.js","lib/pdf.worker.min.js","manifest.webmanifest","icons/180.png","icons/192.png"];
+const N="6",C="almaher-"+N,F=["lib/pdf.min.js","lib/pdf.worker.min.js","lib/pptx.min.js","manifest.webmanifest","icons/180.png","icons/192.png"];
 addEventListener("install",e=>e.waitUntil((async()=>{
   const c=await caches.open(C),r=await fetch("index.html?v="+N,{cache:"reload"}),t=await r.text();
   /* لا يُعتمد الإصدار إن وصلت من الشبكة صفحة أقدم منه؛ تُعاد المحاولة لاحقًا */

@@ -5,10 +5,10 @@
 <title>نظام الماهر لتلقّي القرآن الكريم</title>
 <meta name="claude:search" content="نظام عربي لإدارة برنامج الماهر لتلقّي القرآن الكريم (INGRESS). بثلاث لغات: العربية وBahasa Melayu وEnglish، مع ترجمة الملاحظات تلقائيًا. يسجّل المستخدم فيه الشركات والمشاركين ولقاءات التلقّي والحضور، ويتابع الإنجاز في سور جزء عمّ السبع والثلاثين، ويرفع ملفات PDF للسور ويقرؤها داخل النظام، ويستخرج تقارير PDF وExcel وواتساب. لوحة تحكم إدارية بالأخضر الزمردي والذهبي والأبيض. Quran halaqa attendance and progress tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-sLuTE0DPky/XwMDnjADZDd+dU4LgPgcfdtxGup3XR8o=' 'sha256-Y4SQ8S9cB4PQ9f/fHP7X7sRxEdxV6m865Xq97slMAWA=' 'sha256-a1tNMSKMdaCD4j/LZjrcCvCPrS7onA3X3cMsUfL27Og=' 'sha256-LxiXbwgfLJKLdU9cJmZwwqRcnnO3Oz3ZPpZK9xKlkAQ=' 'sha256-qnVwABeJQJnMhYIepUe/I3DgZVpu2hm1I2JoYKB05Jg=' 'sha256-OBiGpDYOIaPgoEWxodO8znAHKUJZV80mGe8vkftNZis=' 'sha256-/ptd20ASMfuvIfc2Gu8T5qpN6wkjr0TBaQXpD6O7WQg=' 'sha256-wHXaVxnm9jOtOG3h/uSBRqqXFPk4nQbIJftT43rejPs=' 'sha256-6/QsUHCYGPJ+B/PHKf0yW1PYJuTuW31ZTK/k6KLS7TI='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://translation.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-wWjZT3X/6BcqXf2mUzqlaYfHLvpXzcqAfgE7ds5q5gM=' 'sha256-Y4SQ8S9cB4PQ9f/fHP7X7sRxEdxV6m865Xq97slMAWA=' 'sha256-rrZP6pEJboS6KjTJXhD6F+riHzdvgZdm6NVRliOWrxg=' 'sha256-LxiXbwgfLJKLdU9cJmZwwqRcnnO3Oz3ZPpZK9xKlkAQ=' 'sha256-qnVwABeJQJnMhYIepUe/I3DgZVpu2hm1I2JoYKB05Jg=' 'sha256-MI9r+pduuQatfLAWXKQD53c3E4fLlu7TaQPYjIACAfU=' 'sha256-/ptd20ASMfuvIfc2Gu8T5qpN6wkjr0TBaQXpD6O7WQg=' 'sha256-wHXaVxnm9jOtOG3h/uSBRqqXFPk4nQbIJftT43rejPs=' 'sha256-KpdD+RDszmg8bqsp20Os65LdYZrfR7p2udS1/IWhvpQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data: blob:; media-src blob: data:; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://translation.googleapis.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta name="b" content="5">
+<meta name="b" content="6">
 <meta name="theme-color" content="#0b3b2d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
@@ -160,10 +160,10 @@ dialog form{display:grid;gap:15px;padding:22px}dialog h2{font:700 25px/1.4 "Amir
 /* ملفات السور والعارض */
 .upb{position:relative;cursor:pointer}.upb input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}.upb:focus-within{outline:3px solid var(--gold);outline-offset:2px}
 .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;align-items:start}.fc{padding:12px 14px}.fc .t{display:flex;align-items:center;gap:10px}.fc h2{flex:1;font:700 22px/1.5 "Amiri Ar",serif;color:var(--em)}.fc .n{width:36px;height:36px;clip-path:var(--star);background:var(--em);color:#f1dca5;font-size:13px;font-weight:600;display:grid;place-items:center;flex:none}.fc .btn{min-height:44px;padding:0 13px;font-size:15px}.fc.dg{border-color:var(--gold);background:var(--goldbg)}
-.fr{display:flex;align-items:center;border-top:1px solid var(--line);margin-top:8px;padding-top:6px}.fr+.fr{margin-top:4px}.fr .ib{width:40px}.fo{flex:1;display:flex;align-items:center;gap:10px;text-align:start;min-height:48px;border-radius:10px;padding:3px 6px}.fo:hover{background:var(--tint)}.fo svg{color:var(--no)}.fo b{display:block;font-weight:600;font-size:15px;line-height:1.5;overflow-wrap:anywhere}.fo small{font-size:13px;font-weight:400}.fn{overflow-wrap:anywhere}
+.fr{display:flex;align-items:center;border-top:1px solid var(--line);margin-top:8px;padding-top:6px}.fr+.fr{margin-top:4px}.fr .ib{width:40px}.fo{flex:1;display:flex;align-items:center;gap:10px;text-align:start;min-height:48px;border-radius:10px;padding:3px 6px}.fo:hover{background:var(--tint)}.fo svg{color:var(--no)}.fo svg.pt{color:#a34a12}.ups{margin-top:10px}.ups .btn{flex:1 1 0;padding-inline:10px;white-space:nowrap}.fo b{display:block;font-weight:600;font-size:15px;line-height:1.5;overflow-wrap:anywhere}.fo small{font-size:13px;font-weight:400}.fn{overflow-wrap:anywhere}
 @media(max-width:600px){.ffl .srch{flex-basis:100%}}.dropt{margin:-4px 0 12px}@media(hover:none){.dropt{display:none}}
 dialog.pdv{width:100vw!important;max-width:100vw!important;height:100dvh;max-height:100dvh!important;margin:0!important;border-radius:0!important;background:#dfe7e2;overflow:hidden}dialog.pdv[open]{display:flex;flex-direction:column}.ph{display:flex;align-items:center;gap:2px;background:var(--em);color:#fff;padding:5px 8px;border-bottom:2px solid var(--gold)}.ph b{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}.ph .ib{color:#ecd79f;width:42px}.ph .ib:hover{background:#ffffff1f}#pn{font-size:14px;white-space:nowrap;padding:0 6px}
-.pb{flex:1;overflow:auto;padding:10px;outline-offset:-3px}.pps{margin:0 auto;display:grid;gap:10px}.pp{background:#fff;box-shadow:0 2px 10px #0003}.pp canvas{width:100%;height:100%;display:block}.pm{text-align:center;padding:60px 20px;font-weight:600;color:var(--em)}
+.pb{flex:1;overflow:auto;padding:10px;outline-offset:-3px}.pps{margin:0 auto;display:grid;gap:10px}.pp{background:#fff;box-shadow:0 2px 10px #0003}.pp canvas{width:100%;height:100%;display:block}.pp>div{height:100%;overflow:hidden}.pno{max-width:980px;margin:0 auto 10px!important;text-align:center}.note.pno{text-align:start}.pmo{justify-content:center!important}.pm{text-align:center;padding:60px 20px;font-weight:600;color:var(--em)}
 /* شريط فضائل القرآن: سطر واحد متحرك مثبّت أسفل الشاشة */
 #vrt{position:sticky;bottom:0;z-index:14;display:flex;align-items:center;gap:8px;height:58px;padding:0 12px;color:#fff;background:linear-gradient(90deg,#0a3225,#17694a 50%,#0a3225);border-block:2px solid var(--gold);box-shadow:0 -6px 20px #0b3b2d26;user-select:none;-webkit-user-select:none}#vrt[hidden]{display:none}
 .vw{flex:1;overflow:hidden;height:100%;touch-action:pan-y;cursor:grab;-webkit-mask-image:linear-gradient(90deg,#0000,#000 22px,#000 calc(100% - 22px),#0000);mask-image:linear-gradient(90deg,#0000,#000 22px,#000 calc(100% - 22px),#0000)}
@@ -657,7 +657,7 @@ const I18={};`
 استعادة نسخة = Pulihkan sandaran = Restore backup
 تصدير جميع البيانات إلى Excel = Eksport semua data ke Excel = Export all data to Excel
 مسح البيانات = Padam data = Erase data
-يحذف كل الشركات والمشاركين واللقاءات وملفات PDF. أنشئ نسخة احتياطية قبل ذلك. = Memadam semua syarikat, peserta, sesi dan fail PDF. Buat sandaran dahulu. = Deletes all companies, participants, sessions and PDF files. Make a backup first.
+يحذف كل الشركات والمشاركين واللقاءات وملفات السور. أنشئ نسخة احتياطية قبل ذلك. = Memadam semua syarikat, peserta, sesi dan fail surah. Buat sandaran dahulu. = Deletes all companies, participants, sessions and surah files. Make a backup first.
 مسح جميع البيانات = Padam semua data = Erase all data
 إجراءات = Tindakan = Actions
 تعديل المشارك = Sunting peserta = Edit participant
@@ -744,7 +744,7 @@ const I18={};`
 نسخة احتياطية الماهر {0} = Sandaran Al-Mahir {0} = Al-Mahir backup {0}
 بيانات الماهر {0} = Data Al-Mahir {0} = Al-Mahir data {0}
 مسح جميع البيانات؟ = Padam semua data? = Erase all data?
-سيُحذف كل ما سجّلته من شركات ومشاركين ولقاءات وملفات PDF، مع بقاء الإعدادات. لا يمكن التراجع إلا بنسخة احتياطية. = Semua syarikat, peserta, sesi dan fail PDF akan dipadam; tetapan dikekalkan. Hanya sandaran boleh memulihkannya. = All companies, participants, sessions and PDF files will be deleted; the settings stay. Only a backup can bring them back.
+سيُحذف كل ما سجّلته من شركات ومشاركين ولقاءات وملفات السور، مع بقاء الإعدادات. لا يمكن التراجع إلا بنسخة احتياطية. = Semua syarikat, peserta, sesi dan fail surah akan dipadam; tetapan dikekalkan. Hanya sandaran boleh memulihkannya. = All companies, participants, sessions and surah files will be deleted; the settings stay. Only a backup can bring them back.
 مسح نهائي = Padam terus = Erase permanently
 مسح = PADAM = ERASE
 تم مسح جميع البيانات = Semua data dipadam = All data erased
@@ -785,7 +785,7 @@ const I18={};`
 وتجاوز {0} مرفوع من قبل = {0} telah dimuat naik sebelum ini = skipped {0} already uploaded
 هذه الملفات مرفوعة من قبل. = Fail ini telah dimuat naik sebelum ini. = These files were already uploaded.
 {0}: أكبر من 100 MB = {0}: melebihi 100 MB = {0}: larger than 100 MB
-{0}: ليس ملف PDF صالحًا = {0}: bukan fail PDF yang sah = {0}: not a valid PDF file
+{0}: ليس ملف PDF أو PowerPoint صالحًا = {0}: bukan fail PDF atau PowerPoint yang sah = {0}: not a valid PDF or PowerPoint file
 لم يُرفع أي ملف = Tiada fail dimuat naik = No file was uploaded
 تحديد السورة لكل ملف = Tetapkan surah bagi setiap fail = Choose the surah for each file
 اختيرت السورة من اسم الملف حيث أمكن. راجع الاختيارات ثم احفظ. = Surah dipilih daripada nama fail jika boleh. Semak pilihan, kemudian simpan. = Surahs were picked from the file names where possible. Check the choices, then save.
@@ -805,9 +805,18 @@ const I18={};`
 تم حذف الملف = Fail dipadam = File deleted
 تمت استعادة الملف = Fail dipulihkan = File restored
 {0} لعدد {1} من السور، والحجم {2} = {0} bagi {1} surah, saiz {2} = {0} for {1} surahs, {2} in total
-ارفع ملفات PDF لكل سورة، وافتحها من هنا أو من نافذة الإنجاز أو أثناء تسجيل اللقاء. = Muat naik fail PDF bagi setiap surah dan buka dari sini, dari halaman kemajuan atau semasa merekod sesi. = Upload PDF files for each surah and open them here, from the progress page or while recording a session.
-رفع ملفات PDF = Muat naik fail PDF = Upload PDF files
+ارفع ملفات PDF أو PowerPoint لكل سورة، وافتحها من هنا أو من نافذة الإنجاز أو أثناء تسجيل اللقاء. = Muat naik fail PDF atau PowerPoint bagi setiap surah dan buka dari sini, dari halaman kemajuan atau semasa merekod sesi. = Upload PDF or PowerPoint files for each surah and open them here, from the progress page or while recording a session.
 رفع PDF = Muat naik PDF = Upload PDF
+رفع PowerPoint = Muat naik PowerPoint = Upload PowerPoint
+فتح في PowerPoint = Buka dalam PowerPoint = Open in PowerPoint
+هذا العرض بصيغة PowerPoint القديمة، ولا يُعرض هنا. افتحه في PowerPoint، أو احفظه منه بصيغة pptx ثم ارفعه. = Pembentangan ini dalam format PowerPoint lama dan tidak dapat dipaparkan di sini. Buka dalam PowerPoint, atau simpan sebagai pptx dan muat naik semula. = This presentation is in the old PowerPoint format and cannot be shown here. Open it in PowerPoint, or save it there as pptx and upload it again.
+العرض محمي بكلمة مرور. افتحه في PowerPoint. = Pembentangan dilindungi kata laluan. Buka dalam PowerPoint. = The presentation is password-protected. Open it in PowerPoint.
+تعذّر عرض هذا الملف هنا. افتحه في PowerPoint. = Fail ini tidak dapat dipaparkan di sini. Buka dalam PowerPoint. = This file could not be shown here. Open it in PowerPoint.
+تعذّر عرض هذه الشريحة. افتح الملف في PowerPoint. = Slaid ini tidak dapat dipaparkan. Buka fail dalam PowerPoint. = This slide could not be shown. Open the file in PowerPoint.
+قد يختلف العرض هنا قليلًا عن PowerPoint، والحركات لا تعمل. = Paparan di sini mungkin berbeza sedikit daripada PowerPoint, dan animasi tidak berfungsi. = This view may differ slightly from PowerPoint, and animations do not play.
+راجع نص الآيات في PowerPoint = Semak teks ayat dalam PowerPoint = Check the verses in PowerPoint
+خط المصحف غير مضمّن في هذا الملف: {0}. قد تظهر الآيات هنا بحروف مختلفة عن الأصل، فلا تعتمد عليها. للعرض الصحيح احفظ الملف من PowerPoint بصيغة PDF وارفعه. = Fon mushaf tidak dibenamkan dalam fail ini: {0}. Ayat di sini mungkin muncul dengan huruf yang berbeza daripada asal, jadi jangan bergantung padanya. Untuk paparan yang betul, simpan fail dari PowerPoint sebagai PDF dan muat naik. = The mushaf font is not embedded in this file: {0}. Verses here may appear with different letters from the original, so do not rely on them. For a correct view, save the file from PowerPoint as PDF and upload that.
+لا يوجد على هذا الهاتف تطبيق يفتح ملفات PowerPoint. ثبّت PowerPoint ثم أعد المحاولة. = Tiada aplikasi pada telefon ini yang boleh membuka fail PowerPoint. Pasang PowerPoint dan cuba lagi. = No app on this phone can open PowerPoint files. Install PowerPoint and try again.
 رفع = Muat naik = Upload
 ابحث عن سورة أو ملف = Cari surah atau fail = Search for a surah or file
 الكل = Semua = All
@@ -817,15 +826,15 @@ const I18={};`
 غيّر كلمة البحث أو التصفية. = Ubah kata carian atau tapisan. = Change the search or filter.
 تصغير = Kecilkan = Zoom out
 جارٍ فتح الملف… = Sedang membuka fail… = Opening file…
-الملف غير موجود على هذا الجهاز. ارفعه من جديد، أو استعد نسخة احتياطية تتضمن ملفات PDF. = Fail tiada pada peranti ini. Muat naik semula atau pulihkan sandaran yang mengandungi fail PDF. = The file is not on this device. Upload it again, or restore a backup that includes PDF files.
+الملف غير موجود على هذا الجهاز. ارفعه من جديد، أو استعد نسخة احتياطية تتضمن ملفات السور. = Fail tiada pada peranti ini. Muat naik semula atau pulihkan sandaran yang mengandungi fail surah. = The file is not on this device. Upload it again, or restore a backup that includes the surah files.
 تعذّر تشغيل العارض. نزّل الملف وافتحه من جهازك. = Pemapar gagal dimulakan. Muat turun fail dan buka dari peranti anda. = The viewer could not start. Download the file and open it on your device.
 الملف محمي بكلمة مرور. نزّله وافتحه من جهازك. = Fail dilindungi kata laluan. Muat turun dan buka dari peranti anda. = The file is password-protected. Download it and open it on your device.
 تعذّر عرض هذا الملف. قد يكون تالفًا؛ جرّب تنزيله. = Fail ini tidak dapat dipaparkan. Mungkin rosak; cuba muat turun. = This file could not be displayed. It may be damaged; try downloading it.
 اسم الملف = Nama fail = File name
-تضمين ملفات PDF ({0}) = Sertakan fail PDF ({0}) = Include PDF files ({0})
+تضمين ملفات السور ({0}) = Sertakan fail surah ({0}) = Include surah files ({0})
 دون الملفات تبقى أسماؤها في النسخة، ولا يُنقل محتواها إلى الجهاز الآخر. = Tanpa fail, hanya namanya disimpan dalam sandaran; kandungannya tidak dipindahkan. = Without the files, the backup keeps their names only; their contents are not moved.
 لم تتضمن النسخة {0} غير موجودة على هذا الجهاز. = Sandaran tidak mengandungi {0} yang tiada pada peranti ini. = The backup leaves out {0} not found on this device.
-ملفات PDF: {0} = Fail PDF: {0} = PDF files: {0}
+ملفات السور: {0} = Fail surah: {0} = Surah files: {0}
 ملفات السورة = Fail surah = Surah files
 ملفات سور المقرر = Fail surah bacaan ini = Files for this passage
 فضائل القرآن الكريم = Kelebihan al-Quran = Virtues of the Qur’an
@@ -1030,7 +1039,7 @@ function valid(x){
   const t=(v,n)=>typeof v==="string"?v.slice(0,n):"",img=v=>typeof v==="string"&&v.length<2e5&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:"";
   const nf=()=>{const o={};for(const l of LS3)if(typeof x.nf?.[l]==="string"){const v=clean(x.nf[l].slice(0,120));if(v)o[l]=v}return o};if(r.k==="u")return{...r,v:LS3.includes(x.v)?x.v:"ar"};
   if(r.k==="c"){r.nf=nf();r.name=clean(t(x.name,120));r.note=t(x.note,1000);r.logo=img(x.logo);r.nt=validNt(x.nt,r.note);r.c=Number(x.c)||r.u;return r.name?r:null}
-  if(r.k==="f"){r.s=Number(x.s);r.name=clean(t(x.name,160));r.size=Number(x.size)||0;r.a=/^[\w-]{8,80}$/.test(x.a||"")?x.a:"";r.c=Number(x.c)||r.u;return Number.isInteger(r.s)&&r.s>=-1&&r.s<37&&r.name?r:null}
+  if(r.k==="f"){r.s=Number(x.s);r.name=clean(t(x.name,160));r.size=Number(x.size)||0;r.a=/^[\w-]{8,80}$/.test(x.a||"")?x.a:"";if(/^pp[ts][xm]?$/.test(x.x||""))r.x=x.x;r.c=Number(x.c)||r.u;return Number.isInteger(r.s)&&r.s>=-1&&r.s<37&&r.name?r:null}
   if(r.k==="p"){r.nf=nf();r.name=clean(t(x.name,120));r.cid=t(x.cid,40);r.c=Number(x.c)||r.u;return r.name&&r.cid?r:null}
   if(r.k==="s")return{...DEF,...r,nf:nf(),name:clean(t(x.name,120))||DEF.name,sub:clean(t(x.sub,80)),logo:img(x.logo),exc:x.exc!==false,ws:[0,1,6].includes(x.ws)?x.ws:6};
   for(const f of["fs","fa","ts","ta"]){r[f]=Number(x[f]);if(!Number.isInteger(r[f]))return null}
@@ -1347,8 +1356,9 @@ const VA={
 </script>
 <script>
 "use strict";
-/* ===== ملفات السور (PDF) =====
-   السجل: k:"f", s رقم السورة 0..36 أو -1 لجزء عمّ كاملًا، name، size، a معرّف النسخة المحفوظة في الحساب داخل Claude.
+/* ===== ملفات السور (PDF وPowerPoint) =====
+   السجل: k:"f", s رقم السورة 0..36 أو -1 لجزء عمّ كاملًا، name، size، a معرّف النسخة المحفوظة في الحساب داخل Claude،
+   x امتداد العرض التقديمي (pptx أو ppt أو غيرهما)، ولا يوجد في ملفات PDF.
    محتوى الملف نفسه في قاعدة مستقلة على الجهاز، فلا تتأثر بها قاعدة البيانات الأصلية */
 const FMAX=100*1048576,CMAX=32*1048576,fst=new Map;let fdb=null,AS=null,upBusy=false;
 const fbOpen=()=>fdb??=new Promise((y,n)=>{const o=indexedDB.open("almaher-files",1);o.onupgradeneeded=()=>o.result.createObjectStore("b");o.onsuccess=()=>y(o.result);o.onerror=()=>{fdb=null;n(o.error)}});
@@ -1358,7 +1368,9 @@ const fbDel=async(...ids)=>{try{const t=(await fbOpen()).transaction("b","readwr
 const fbKeys=async()=>{try{return await rq((await fbOpen()).transaction("b").objectStore("b").getAllKeys())}catch{return[]}};
 const filesOf=s=>(cache.fs??=list("f").slice().sort((a,b)=>a.name.localeCompare(b.name,"ar",{numeric:true}))).filter(f=>s==null||f.s===s);
 const sName=s=>s<0?T("جزء عمّ كاملًا"):sn(s),fz=n=>"\u2066"+(n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB")+"\u2069";
-const nFiles=n=>pl(n,"ملف واحد","ملفان","ملفات","ملفًا"),bare=n=>n.replace(/\.pdf$/i,"");
+const nFiles=n=>pl(n,"ملف واحد","ملفان","ملفات","ملفًا"),bare=n=>n.replace(/\.(pdf|pp[ts][xm]?)$/i,"");
+const OX="application/vnd.openxmlformats-officedocument.presentationml.",MSP="application/vnd.ms-powerpoint",PPM={pptx:OX+"presentation",ppsx:OX+"slideshow",pptm:MSP+".presentation.macroEnabled.12",ppsm:MSP+".slideshow.macroEnabled.12",ppt:MSP,pps:MSP},
+  fMime=x=>PPM[x]||"application/pdf",xOf=f=>f.x||"pdf",fType=f=>f.x?"PowerPoint":"PDF";
 let fHave=new Set;const fScan=async()=>{fHave=new Set(await fbKeys())};
 
 /* تعرّف السورة من اسم الملف: بالاسم في اللغات الثلاث، ثم برقمها 78–114 */
@@ -1369,14 +1381,25 @@ function guessSur(name){
   if(best!=null)return best;const m=dW(n).match(/(?:^|\D)0?(7[89]|[89]\d|10\d|11[0-4])(?:\D|$)/);if(m)return+m[1]-78;
   return/جزء عم|juz ?.?amma|جزء ?30|juz ?30/i.test(dW(n))?-1:null;
 }
-async function isPdf(f){try{return new TextDecoder("latin1").decode(await f.slice(0,1024).arrayBuffer()).includes("%PDF-")}catch{return false}}
-/* rows: [{file, s}] */
+/* نوع الملف من محتواه لا من اسمه: "" لملف PDF، وامتداد العرض التقديمي، وnull لغيرهما */
+async function fKind(f){
+  const l1=async(a,b)=>new TextDecoder("latin1").decode(await f.slice(a,b).arrayBuffer()),x=(f.name.match(/\.(pp[ts][xm]?)$/i)||[])[1]?.toLowerCase()||"";
+  try{
+    const h=new Uint8Array(await f.slice(0,8).arrayBuffer()),is=(...b)=>b.every((v,i)=>h[i]===v);
+    if((await l1(0,1024)).includes("%PDF-"))return"";
+    if(is(0xD0,0xCF,0x11,0xE0,0xA1,0xB1,0x1A,0xE1))return x||null;
+    if(!is(0x50,0x4B,3,4))return null;
+    const at=Math.max(0,f.size-65600),v=new DataView(await f.slice(at).arrayBuffer());
+    for(let i=v.byteLength-22;i>=0;i--)if(v.getUint32(i,true)===0x06054b50){const n=v.getUint32(i+12,true),o=v.getUint32(i+16,true);return(await l1(o,o+Math.min(n,8*1048576))).includes("ppt/presentation.xml")?x.length===4?x:"pptx":null}
+  }catch{}return null;
+}
+/* rows: [{file, s, x}] */
 async function saveFiles(rows){
   let ok=0,dup=0,bad=[],full=false;
-  for(const{file,s}of rows){
-    if(filesOf(s).some(f=>f.name===bare(file.name)&&f.size===file.size)){dup++;continue}
-    const id=uid();try{await fbPut(id,new Blob([file],{type:"application/pdf"}))}catch{full=true;bad.push(file.name);continue}
-    fHave.add(id);await put({k:"f",id,s,name:clean(bare(file.name)).slice(0,160)||"PDF",size:file.size,a:"",c:Date.now()});ok++;
+  for(const{file,s,x}of rows){
+    if(filesOf(s).some(f=>f.name===bare(file.name)&&f.size===file.size&&(f.x||"")===x)){dup++;continue}
+    const id=uid();try{await fbPut(id,new Blob([file],{type:fMime(x)}))}catch{full=true;bad.push(file.name);continue}
+    fHave.add(id);await put({k:"f",id,s,name:clean(bare(file.name)).slice(0,160)||fType({x}),size:file.size,a:"",c:Date.now(),...x?{x}:{}});ok++;
   }
   softRender();
   if(bad.length)toast(T("تعذّر حفظ {0}. مساحة التخزين على هذا الجهاز لا تكفي.",bad.join("، ")),{bad:1});
@@ -1384,14 +1407,14 @@ async function saveFiles(rows){
   upCloud();return ok;
 }
 async function takeFiles(fl,s){
-  const good=[],rej=[];for(const f of fl){if(f.size>FMAX)rej.push(T("{0}: أكبر من 100 MB",f.name));else if(!f.size||!await isPdf(f))rej.push(T("{0}: ليس ملف PDF صالحًا",f.name));else good.push(f)}
+  const good=[],kd=[],rej=[];for(const f of fl){if(f.size>FMAX){rej.push(T("{0}: أكبر من 100 MB",f.name));continue}const x=f.size?await fKind(f):null;if(x==null)rej.push(T("{0}: ليس ملف PDF أو PowerPoint صالحًا",f.name));else{good.push(f);kd.push(x)}}
   const note=rej.length?`<div class="note">${rej.map(esc).join("<br>")}</div>`:"";
   if(!good.length)return modal(`<h2>${T("لم يُرفع أي ملف")}</h2>${note}<div class="row"><button class="btn">${T("إغلاق")}</button></div>`,()=>{});
-  if(s!=null&&!rej.length)return saveFiles(good.map(file=>({file,s})));
+  if(s!=null&&!rej.length)return saveFiles(good.map((file,i)=>({file,s,x:kd[i]})));
   const g=good.map(f=>s??guessSur(f.name));
   modal(`<h2>${T("تحديد السورة لكل ملف")}</h2><p class="mut">${T("اختيرت السورة من اسم الملف حيث أمكن. راجع الاختيارات ثم احفظ.")}</p>${note}${good.map((f,i)=>`<label class="f"><span class="fn" dir="auto">${esc(bare(f.name))}</span><select class="in" id="gs-${i}"><option value="">${T("اختر السورة")}</option>${opts([[-1,T("جزء عمّ كاملًا")],...SUR.map((_,j)=>[j,sn(j)])],g[i]??"x")}</select></label>`).join("")}<p class="err" role="alert"></p><div class="row"><button class="btn">${ic("up")}${T("حفظ الملفات")}</button>${cancel()}</div>`,f=>{
     const v=good.map((_,i)=>f.querySelector("#gs-"+i).value);if(v.includes("")){f.querySelector(".err").textContent=T("اختر السورة لكل ملف.");return false}
-    saveFiles(good.map((file,i)=>({file,s:+v[i]})))});
+    saveFiles(good.map((file,i)=>({file,s:+v[i],x:kd[i]})))});
 }
 /* نسخة الحساب داخل Claude: تُرفع بعد الحفظ المحلي، ولا يتوقف الاستخدام عليها */
 async function upCloud(){
@@ -1399,7 +1422,7 @@ async function upCloud(){
   try{
     AS??=await claude.use("assets");if(!AS)return;
     for(const f of filesOf()){
-      if(f.a||f.size>CMAX||fst.get(f.id)==="err")continue;const b=await fbGet(f.id);if(!b)continue;
+      if(f.a||f.x||f.size>CMAX||fst.get(f.id)==="err")continue;const b=await fbGet(f.id);if(!b)continue;
       fst.set(f.id,"up");softRender();
       try{const r=await AS.upload(b,{type:"application/pdf"}),c=get("f",f.id);fst.delete(f.id);if(c)await put({...c,a:r.id});else await AS.delete(r.id).catch(()=>{})}
       catch(e){fst.set(f.id,"err");if(["not_granted","capability_disabled","capability_removed","quota_or_state","rate_limited"].includes(e?.code))break}
@@ -1412,55 +1435,95 @@ async function fileBlob(f){
   if(inClaude&&f.a)try{const r=await fetch("/_blob/"+f.a);if(r.ok){b=new Blob([await r.arrayBuffer()],{type:"application/pdf"});await fbPut(f.id,b).then(()=>fHave.add(f.id)).catch(()=>{});return b}}catch{}
   return null;
 }
-const fState=f=>fst.get(f.id)==="up"?T("جارٍ الحفظ في حسابك…"):!fHave.has(f.id)&&!(inClaude&&f.a)?T("الملف غير موجود على هذا الجهاز"):!inClaude?"":f.a?T("محفوظ في حسابك"):f.size>CMAX?T("على هذا الجهاز فقط (أكبر من 32 MB)"):T("على هذا الجهاز فقط");
-const fRow=(f,sm)=>{const st=sm?"":fState(f),miss=!fHave.has(f.id)&&!(inClaude&&f.a);return`<div class="fr"><button type="button" class="fo" data-a="fOpen" data-id="${f.id}">${ic("reports")}<span><b><bdi>${esc(f.name)}</bdi></b><small class="${miss?"err":"mut"}">${fz(f.size)}${st?" · "+st:""}</small></span></button>${sm?"":ibn("fSave",T("تنزيل الملف"),"pdf",f.id)+ibn("fEdit",T("تعديل الاسم أو السورة"),"edit",f.id)+ibn("fDel",T("حذف الملف"),"trash",f.id,"d")}</div>`};
-const upBtn=(s,t,c="o")=>`<label class="btn ${c} upb">${ic("up")}${t}<input type="file" accept=".pdf,application/pdf" multiple data-up="${s??""}" aria-label="${t}${s==null?"":" – "+esc(sName(s))}"></label>`;
+const fState=f=>fst.get(f.id)==="up"?T("جارٍ الحفظ في حسابك…"):!fHave.has(f.id)&&!(inClaude&&f.a)?T("الملف غير موجود على هذا الجهاز"):!inClaude?"":f.a?T("محفوظ في حسابك"):!f.x&&f.size>CMAX?T("على هذا الجهاز فقط (أكبر من 32 MB)"):T("على هذا الجهاز فقط");
+const fRow=(f,sm)=>{const st=sm?"":fState(f),miss=!fHave.has(f.id)&&!(inClaude&&f.a);return`<div class="fr"><button type="button" class="fo" data-a="fOpen" data-id="${f.id}">${f.x?ic("ppt").replace("<svg class=\"i","<svg class=\"i pt"):ic("reports")}<span><b><bdi>${esc(f.name)}</bdi></b><small class="${miss?"err":"mut"}">${fType(f)} · ${fz(f.size)}${st?" · "+st:""}</small></span></button>${sm?"":ibn("fSave",T("تنزيل الملف"),"pdf",f.id)+ibn("fEdit",T("تعديل الاسم أو السورة"),"edit",f.id)+ibn("fDel",T("حذف الملف"),"trash",f.id,"d")}</div>`};
+/* تطبيق أندرويد السابق للإصدار 8 لا يعرض إلا نوعًا واحدًا في نافذة الاختيار، فتُفتح فيه كل الملفات ويُتحقق من النوع بعد الاختيار */
+const ACC={pdf:".pdf,application/pdf",ppt:Object.keys(PPM).map(x=>"."+x)+","+[...new Set(Object.values(PPM))]};
+const accOf=k=>k?ACC[k]:self.AlmaherApp&&!self.AlmaherApp.view?"*/*":ACC.pdf+","+ACC.ppt;
+const upBtn=(s,t,c="o",k="")=>`<label class="btn ${c} upb">${ic("up")}${t}<input type="file" accept="${accOf(k)}" multiple data-up="${s??""}" aria-label="${t}${s==null?"":" – "+esc(sName(s))}"></label>`;
 const FP={
   page(){const a=filesOf(),n=new Set(a.filter(f=>f.s>=0).map(f=>f.s)).size;
-    return hd(T("ملفات السور"),a.length?T("{0} لعدد {1} من السور، والحجم {2}",nFiles(a.length),n,fz(a.reduce((x,f)=>x+f.size,0))):T("ارفع ملفات PDF لكل سورة، وافتحها من هنا أو من نافذة الإنجاز أو أثناء تسجيل اللقاء."),upBtn(null,T("رفع ملفات PDF"),""))+
+    return hd(T("ملفات السور"),a.length?T("{0} لعدد {1} من السور، والحجم {2}",nFiles(a.length),n,fz(a.reduce((x,f)=>x+f.size,0))):T("ارفع ملفات PDF أو PowerPoint لكل سورة، وافتحها من هنا أو من نافذة الإنجاز أو أثناء تسجيل اللقاء."),upBtn(null,T("رفع PDF"),"","pdf")+upBtn(null,T("رفع PowerPoint"),"g","ppt"))+
     `<div class="row ffl" style="margin-bottom:14px"><div class="srch">${ic("search")}<input class="in" id="fq" data-l="fq" type="search" placeholder="${T("ابحث عن سورة أو ملف")}" aria-label="${T("ابحث عن سورة أو ملف")}" value="${esc(ui.fq||"")}"></div>${[["","الكل"],["y","لها ملفات"],["n","دون ملفات"]].map(([k,t])=>`<button type="button" class="chip ${(ui.ff||"")===k?"on":""}" data-a="fFil" data-id="${k}">${T(t)}</button>`).join("")}</div><p class="mut sm dropt">${T("يمكنك أيضًا سحب الملفات وإفلاتها في هذه الصفحة.")}</p><div id="list">${FP.list()}</div>`},
   list(){const q=norm(ui.fq||""),ff=ui.ff||"",k=[-1,...SUR.map((_,i)=>i)].filter(s=>{const a=filesOf(s);return(ff===""||(ff==="y")===!!a.length)&&(!q||(s<0?norm(T("جزء عمّ كاملًا")):LS3.map(l=>norm(sn(s,l))+" "+sk(sn(s,l))).join(" ")+" "+(78+s)).includes(q)||a.some(f=>norm(f.name).includes(q)))});
     return k.length?`<div class="fg">${k.map(s=>{const a=filesOf(s);return`<section class="card fc" data-s="${s}"><div class="t"><span class="n">${s<0?"30":78+s}</span><h2>${esc(sName(s))}</h2>${upBtn(s,T("رفع"))}</div>${a.map(f=>fRow(f)).join("")}</section>`}).join("")}</div>`:empty("search",T("لا توجد نتائج"),T("غيّر كلمة البحث أو التصفية."))}
 };
 
-/* ===== عارض PDF داخل النظام (pdf.js) ===== */
-let pdfLib=null;const V={doc:null,z:1,io:null,n:0,task:0,f:null};
+/* ===== عارض الملفات داخل النظام: PDF عبر pdf.js، والعروض عبر pptx.min.js ===== */
+let pdfLib=null,pptLib=null;const V={doc:null,z:1,io:null,n:0,task:0,f:null};
 function loadPdf(){
   return pdfLib??=new Promise((y,n)=>{
     const a=document.getElementById("pdfjs"),w=document.getElementById("pdfwk"),u=e=>URL.createObjectURL(new Blob([e.textContent],{type:"text/javascript"})),s=document.createElement("script");
     s.src=a?u(a):"lib/pdf.min.js";s.onload=()=>{const L=window.pdfjsLib;if(!L)return n(new Error("lib"));L.GlobalWorkerOptions.workerSrc=w?u(w):new URL("lib/pdf.worker.min.js",document.baseURI).href;y(L)};s.onerror=()=>{pdfLib=null;n(new Error("lib"))};document.head.append(s)});
 }
+function loadPpt(){
+  return pptLib??=new Promise((y,n)=>{
+    const a=document.getElementById("pptjs"),s=document.createElement("script");s.src=a?URL.createObjectURL(new Blob([a.textContent],{type:"text/javascript"})):"lib/pptx.min.js";
+    s.onload=()=>self.pptxLib?y(self.pptxLib):n(new Error("lib"));s.onerror=()=>{pptLib=null;n(new Error("lib"))};document.head.append(s)});
+}
+/* خطوط المصحف القديمة ترمز للحروف برموز خاصة، فإن غابت ظهرت حروف أخرى. يُنبَّه المستخدم ولا يُعتمد العرض هنا */
+const QF=/qcf|hqpb|kfgqpc|qpc|quran|koran|uthman|othman|osman|mushaf|hafs|قرآن|قران|عثمان|مصحف|حفص/i,QG=/<a:t>[^<]*[\uE000-\uEFFF\uF100-\uF8FF\uFB50-\uFBB1\uFBD3-\uFD3D]/;
+function hasFont(n){const c=hasFont.c??=document.createElement("canvas").getContext("2d"),w=f=>{c.font="40px "+f;return c.measureText("بسم الله mmmiiiW0").width},q='"'+n.replace(/["\\]/g,"")+'"';return["monospace","serif"].some(b=>w(q+","+b)!==w(b))}
+function fontGap({xml,fonts}){
+  const em=new Set(fonts.map(f=>f[0].toLowerCase())),n=new Set;for(const s of xml)for(const m of s.matchAll(/<a:(?:latin|cs|ea|sym)\b[^>]*?\btypeface="([^"+][^"]*)"/g))n.add(m[1]);
+  const miss=[...n].filter(f=>!em.has(f.toLowerCase())&&!hasFont(f)),q=miss.filter(f=>QF.test(f));return q.length?q:xml.some(s=>QG.test(s))?miss:[];
+}
 async function openPdf(id){
   const f=get("f",id);if(!f)return;const d=$("#pdv"),me=++V.task;V.f=f;V.z=1;
-  d.innerHTML=`<div class="ph"><button type="button" class="ib" data-a="pClose" aria-label="${T("إغلاق")}" title="${T("إغلاق")}">${ic("x")}</button><b dir="auto">${esc(f.name)}</b><span id="pn" dir="ltr"></span><button type="button" class="ib" data-a="pZ" data-id="-1" aria-label="${T("تصغير")}" title="${T("تصغير")}">${ic("minus")}</button><button type="button" class="ib" data-a="pZ" data-id="1" aria-label="${T("تكبير")}" title="${T("تكبير")}">${ic("plus")}</button><button type="button" class="ib" data-a="fSave" data-id="${esc(id)}" aria-label="${T("تنزيل الملف")}" title="${T("تنزيل الملف")}">${ic("pdf")}</button></div><div class="pb" id="pb" tabindex="0"><p class="pm" role="status">${T("جارٍ فتح الملف…")}</p></div>`;
+  d.innerHTML=`<div class="ph"><button type="button" class="ib" data-a="pClose" aria-label="${T("إغلاق")}" title="${T("إغلاق")}">${ic("x")}</button><b dir="auto">${esc(f.name)}</b><span id="pn" dir="ltr"></span><button type="button" class="ib" data-a="pZ" data-id="-1" aria-label="${T("تصغير")}" title="${T("تصغير")}">${ic("minus")}</button><button type="button" class="ib" data-a="pZ" data-id="1" aria-label="${T("تكبير")}" title="${T("تكبير")}">${ic("plus")}</button>${f.x?`<button type="button" class="ib" data-a="fExt" data-id="${esc(id)}" aria-label="${T("فتح في PowerPoint")}" title="${T("فتح في PowerPoint")}">${ic("ext")}</button>`:""}<button type="button" class="ib" data-a="fSave" data-id="${esc(id)}" aria-label="${T("تنزيل الملف")}" title="${T("تنزيل الملف")}">${ic("pdf")}</button></div><div class="pb" id="pb" tabindex="0"><p class="pm" role="status">${T("جارٍ فتح الملف…")}</p></div>`;
   if(!d.open)d.showModal();
-  const msg=t=>{if(me===V.task)$("#pb").innerHTML=`<p class="pm">${esc(t)}</p>`},b=await fileBlob(f);if(me!==V.task)return;
-  if(!b)return msg(T("الملف غير موجود على هذا الجهاز. ارفعه من جديد، أو استعد نسخة احتياطية تتضمن ملفات PDF."));
+  const msg=(t,o)=>{if(me===V.task)$("#pb").innerHTML=`<p class="pm">${esc(t)}</p>${o?`<div class="row pmo"><button type="button" class="btn g" data-a="fExt" data-id="${esc(id)}">${ic("ext")}${T("فتح في PowerPoint")}</button></div>`:""}`},b=await fileBlob(f);if(me!==V.task)return;
+  if(!b)return msg(T("الملف غير موجود على هذا الجهاز. ارفعه من جديد، أو استعد نسخة احتياطية تتضمن ملفات السور."));
+  if(f.x)return openPpt(b,me,msg);
   let L;try{L=await loadPdf()}catch{return msg(T("تعذّر تشغيل العارض. نزّل الملف وافتحه من جهازك."))}
   try{
     const doc=await L.getDocument({data:await b.arrayBuffer(),isEvalSupported:false,enableXfa:false}).promise;if(me!==V.task)return doc.destroy();V.doc=doc;await layPdf(me);
   }catch(e){msg(e?.name==="PasswordException"?T("الملف محمي بكلمة مرور. نزّله وافتحه من جهازك."):T("تعذّر عرض هذا الملف. قد يكون تالفًا؛ جرّب تنزيله."))}
 }
-async function layPdf(me,keep=0){
-  const pb=$("#pb"),p1=await V.doc.getPage(1);if(me!==V.task)return;const v=p1.getViewport({scale:1}),w=Math.min(pb.clientWidth-20,980)*V.z;
-  V.io?.disconnect();pb.innerHTML=`<div class="pps" style="width:${Math.max(w,0)}px">${[...Array(V.doc.numPages)].map((_,i)=>`<div class="pp" data-p="${i+1}" style="aspect-ratio:${v.width}/${v.height}"></div>`).join("")}</div>`;
-  V.io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?drawPage(e.target,me):wipePage(e.target)),{root:pb,rootMargin:"900px 0px"});pb.querySelectorAll(".pp").forEach(p=>V.io.observe(p));
-  if(keep)pb.scrollTop=keep*pb.scrollHeight;pb.onscroll=pageNo;pageNo();
+async function openPpt(b,me,msg){
+  const h=new Uint8Array(await b.slice(0,4).arrayBuffer());if(me!==V.task)return;
+  if(h[0]===0xD0)return msg(V.f.x.length===3?T("هذا العرض بصيغة PowerPoint القديمة، ولا يُعرض هنا. افتحه في PowerPoint، أو احفظه منه بصيغة pptx ثم ارفعه."):T("العرض محمي بكلمة مرور. افتحه في PowerPoint."),1);
+  let L;try{L=await loadPpt()}catch{return msg(T("تعذّر تشغيل العارض. نزّل الملف وافتحه من جهازك."),1)}
+  try{
+    const r=await L.open(await b.arrayBuffer()),v=r.v;if(me!==V.task)return v.destroy();if(!v.slideCount)throw 0;
+    v.goToSlide=async i=>{$("#pb").querySelector(`.pp[data-p="${i+1}"]`)?.scrollIntoView({block:"start"})};
+    V.doc={ppt:v,numPages:v.slideCount,size:{width:v.slideWidth,height:v.slideHeight},destroy(){v.destroy()},gap:fontGap(r),fonts:r.fonts};
+    await layPdf(me);
+  }catch(e){msg(T("تعذّر عرض هذا الملف هنا. افتحه في PowerPoint."),1)}
 }
-function pageNo(){const pb=$("#pb"),y=pb.getBoundingClientRect().top+pb.clientHeight/2;let n=1;for(const p of pb.querySelectorAll(".pp")){if(p.getBoundingClientRect().top>y)break;n=+p.dataset.p}V.n=n;$("#pn").textContent=`${n} / ${V.doc.numPages}`}
-const wipePage=el=>{el._t?.cancel?.();el._t=null;const c=el.firstChild;if(c){c.width=c.height=0;c.remove()}};
+const pptNote=g=>g.length?`<div class="note pno" role="alert"><b>${T("راجع نص الآيات في PowerPoint")}</b><br>${T("خط المصحف غير مضمّن في هذا الملف: {0}. قد تظهر الآيات هنا بحروف مختلفة عن الأصل، فلا تعتمد عليها. للعرض الصحيح احفظ الملف من PowerPoint بصيغة PDF وارفعه.",g.slice(0,3).map(esc).join("، "))}</div>`:`<p class="pno sm mut">${T("قد يختلف العرض هنا قليلًا عن PowerPoint، والحركات لا تعمل.")}</p>`;
+/* إعادة الترتيب عند تدوير الهاتف */
+let vT=0,vS=null;addEventListener("resize",()=>{if(!V.doc)return;vS??=V.s;clearTimeout(vT);vT=setTimeout(()=>{const pb=$("#pb"),k=vS;vS=null;if(V.doc&&pb&&pb.clientWidth!==V.w)layPdf(V.task,k)},180)});
+async function layPdf(me,keep=0){
+  const pb=$("#pb"),v=V.doc.size||(await V.doc.getPage(1)).getViewport({scale:1});if(me!==V.task)return;const w=Math.min((V.w=pb.clientWidth)-20,980)*V.z;
+  V.io?.disconnect();pb.querySelectorAll(".pp").forEach(wipePage);pb.innerHTML=`${V.doc.ppt?pptNote(V.doc.gap):""}<div class="pps" style="width:${Math.max(w,0)}px">${[...Array(V.doc.numPages)].map((_,i)=>`<div class="pp" data-p="${i+1}" style="aspect-ratio:${v.width}/${v.height}"></div>`).join("")}</div>`;
+  V.io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?drawPage(e.target,me):wipePage(e.target)),{root:pb,rootMargin:"900px 0px"});pb.querySelectorAll(".pp").forEach(p=>V.io.observe(p));
+  pb.scrollTop=keep*(pb.scrollHeight-pb.clientHeight);pb.onscroll=pageNo;pageNo();
+}
+/* خط القياس ينزل مع التمرير، فتُعدّ الصفحة الأولى في البداية والأخيرة في النهاية ولو ظهرت عدة صفحات معًا */
+function pageNo(){const pb=$("#pb"),h=pb.scrollHeight-pb.clientHeight,k=V.s=h>0?Math.min(1,pb.scrollTop/h):0,y=pb.getBoundingClientRect().top+pb.clientHeight*k+1;let n=1;for(const p of pb.querySelectorAll(".pp")){if(p.getBoundingClientRect().top>y)break;n=+p.dataset.p}V.n=n;$("#pn").textContent=`${n} / ${V.doc.numPages}`}
+const wipePage=el=>{el._t?.cancel?.();el._t=null;el._s?.dispose();el._s=null;const c=el.firstChild;if(c){if(c.width)c.width=c.height=0;c.remove()}};
+/* كل شريحة في إطار معزول، فلا تختلط أنماطها بأنماط البرنامج */
+async function drawSlide(el){
+  const h=document.createElement("div"),c=document.createElement("div");el.append(h);c.style.cssText="all:initial;display:block;direction:ltr";h.attachShadow({mode:"open"}).append(c);
+  try{const s=el._s=V.doc.ppt.renderThumbnailToContainer(+el.dataset.p-1,c,{width:el.clientWidth});if(!s)throw 0;await s.ready;el.dataset.done=1;
+    /* خط مصحف مضمّن لكنه لم يُحمَّل: يُنبَّه إليه أيضًا */
+    const D=V.doc,bad=D?.fonts.filter(([n,r])=>!D.gap.includes(n)&&(QF.test(n)||D.gap.length)&&c.innerHTML.includes(r)&&![...document.fonts].some(x=>x.family.replace(/["']/g,"")===r&&x.status==="loaded")).map(f=>f[0]);
+    if(bad?.length){D.gap.push(...bad);$("#pb .pno").outerHTML=pptNote(D.gap)}}catch{if(h.parentNode===el)h.outerHTML=`<p class="pm">${T("تعذّر عرض هذه الشريحة. افتح الملف في PowerPoint.")}</p>`}
+}
 async function drawPage(el,me){
-  if(el.firstChild)return;const c=document.createElement("canvas");el.append(c);
+  if(el.firstChild)return;if(V.doc?.ppt)return drawSlide(el);const c=document.createElement("canvas");el.append(c);
   try{const p=await V.doc.getPage(+el.dataset.p);if(me!==V.task||c.parentNode!==el)return;const v1=p.getViewport({scale:1});el.style.aspectRatio=v1.width+"/"+v1.height;
     const cw=el.clientWidth;let k=Math.min(devicePixelRatio||1,2.5)*cw/v1.width;const A=v1.width*v1.height*k*k;if(A>14e6)k*=Math.sqrt(14e6/A);const v=p.getViewport({scale:k});c.width=v.width;c.height=v.height;
     el._t=p.render({canvasContext:c.getContext("2d"),viewport:v});await el._t.promise;el.dataset.done=1}catch{}
 }
-function closePdf(){V.task++;V.io?.disconnect();V.doc?.destroy?.();V.doc=null;const d=$("#pdv");d.innerHTML="";if(d.open)d.close()}
+function closePdf(){V.task++;V.io?.disconnect();document.querySelectorAll("#pdv .pp").forEach(wipePage);V.doc?.destroy?.();V.doc=null;const d=$("#pdv");d.innerHTML="";if(d.open)d.close()}
 
 const FA={
   fOpen(id){openPdf(id)},pClose(){closePdf()},
-  pZ(s){if(!V.doc)return;const pb=$("#pb"),k=(pb.scrollTop+pb.clientHeight/2)/pb.scrollHeight-pb.clientHeight/2/pb.scrollHeight,z=[.6,.8,1,1.35,1.8,2.5,3.2],i=z.indexOf(V.z)+ +s;if(z[i]==null)return;V.z=z[i];layPdf(V.task,Math.max(k,.00001))},
-  async fSave(id){const f=get("f",id),b=f&&await fileBlob(f);if(!b)return toast(T("الملف غير موجود على هذا الجهاز"),{bad:1});save(f.name+".pdf",b)},
+  pZ(s){if(!V.doc)return;const k=V.s||0,z=[.6,.8,1,1.35,1.8,2.5,3.2],i=z.indexOf(V.z)+ +s;if(z[i]==null)return;V.z=z[i];layPdf(V.task,k)},
+  async fSave(id){const f=get("f",id),b=f&&await fileBlob(f);if(!b)return toast(T("الملف غير موجود على هذا الجهاز"),{bad:1});save(f.name+"."+xOf(f),b)},
+  async fExt(id){const f=get("f",id),b=f&&await fileBlob(f);if(!b)return toast(T("الملف غير موجود على هذا الجهاز"),{bad:1});if(APP?.view)appView(f.name+"."+xOf(f),b);else save(f.name+"."+xOf(f),b)},
   fFil(k){ui.ff=k||"";render()},
   fEdit(id){const f=get("f",id);modal(`<h2>${T("تعديل الاسم أو السورة")}</h2><label class="f">${T("اسم الملف")}<input class="in" id="fn" maxlength="160" dir="auto" value="${esc(f.name)}"></label><label class="f">${T("السورة")}<select class="in" id="fsu">${opts([[-1,T("جزء عمّ كاملًا")],...SUR.map((_,j)=>[j,sn(j)])],f.s)}</select></label><p class="err" role="alert"></p><div class="row"><button class="btn">${ic("ok")}${T("حفظ")}</button>${cancel()}</div>`,async x=>{const n=clean(x.querySelector("#fn").value);if(!n){x.querySelector(".err").textContent=T("اكتب الاسم.");return false}if(await put({...get("f",id),name:n,s:+x.querySelector("#fsu").value}))toast(T("تم حفظ التعديلات"));render()})},
   async fDel(id){const f=get("f",id);if(!await ask(T("حذف الملف؟"),T("سيُحذف «{0}» من ملفات {1}.",f.name,sName(f.s)),T("حذف الملف")))return;await del(f);render();
@@ -1475,10 +1538,10 @@ async function backup(withPdf){
   parts.push("}");await save(T("نسخة احتياطية الماهر {0}",today())+".json",new Blob(parts,{type:"application/json"}));if(miss)toast(T("لم تتضمن النسخة {0} غير موجودة على هذا الجهاز.",nFiles(miss)),{bad:1});
 }
 async function restoreFiles(files,recs){
-  let bad=0;for(const r of recs)if(r.k==="f"&&typeof files?.[r.id]==="string")try{const s=atob(files[r.id]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);await fbPut(r.id,new Blob([u],{type:"application/pdf"}));fHave.add(r.id)}catch{bad++}
+  let bad=0;for(const r of recs)if(r.k==="f"&&typeof files?.[r.id]==="string")try{const s=atob(files[r.id]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);await fbPut(r.id,new Blob([u],{type:fMime(r.x)}));fHave.add(r.id)}catch{bad++}
   if(bad)toast(T("تعذّر حفظ {0}. مساحة التخزين على هذا الجهاز لا تكفي.",nFiles(bad)),{bad:1});upCloud();
 }
-document.addEventListener("change",e=>{const t=e.target;if(t.dataset?.up==null||t.type!=="file")return;const fl=[...t.files],s=t.dataset.up;t.value="";if(fl.length)takeFiles(fl,s===""?null:+s)});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset?.up==null||t.type!=="file")return;const fl=[...t.files],s=t.dataset.up,sh=t.closest("#dlg");t.value="";if(fl.length)takeFiles(fl,s===""?null:+s).then(n=>{if(sh&&n>0&&dlg.open&&route==="progress"){A.sur(+s);dlg.querySelector(".fr:last-of-type")?.scrollIntoView({block:"center"})}})});
 const fDrag=e=>route==="files"&&[...(e.dataTransfer?.types||[])].includes("Files");
 document.addEventListener("dragover",e=>{if(!fDrag(e))return;e.preventDefault();document.querySelectorAll(".fc.dg").forEach(c=>c.classList.remove("dg"));e.target.closest?.(".fc")?.classList.add("dg")});
 document.addEventListener("drop",e=>{if(!fDrag(e))return;e.preventDefault();const c=e.target.closest?.(".fc");document.querySelectorAll(".fc.dg").forEach(c=>c.classList.remove("dg"));const fl=[...e.dataTransfer.files];if(fl.length)takeFiles(fl,c?+c.dataset.s:null)});
@@ -1894,7 +1957,7 @@ addEventListener("beforeunload",e=>{if(SRV&&acDirty())e.preventDefault()});
 "use strict";
 /* ===== الواجهة ===== */
 const $=s=>document.querySelector(s),main=$("#main"),dlg=$("#dlg");
-const IC={accounts:'M8 10a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400M2 18.500c0-3.800 2.800-5.500 6-5.500 1.200 0 2.300.2 3.300.7M15.500 11.500l4 1.500v2.500c0 2.200-1.700 3.700-4 4.500-2.300-.8-4-2.300-4-4.500V13zM13.900 15.700l1.200 1.200 2-2.200',lock:'M5 10h12v9H5zM8 10V7a3 3 0 0 1 6 0v3M11 13.500v2.500',out:'M9 4H4v14h5M13 7l4 4-4 4M17 11H8',mail:'M3 5h16v12H3zM3 6l8 6 8-6',files:'M3 6h6l2 2h8v11H3zM11 11v5M8.500 13.500L11 11l2.500 2.500',x:'M5 5l12 12M17 5L5 17',minus:'M4 11h14',vd:'M5 8l6 6 6-6',vp:'M8 5l6 6-6 6',vn:'M14 5l-6 6 6 6',vz:'M8 5v12M14 5v12',vy:'M7 4.500l10 6.500-10 6.500z',vi:'M7 6h11M7 11h11M7 16h11M3.500 6h0M3.500 11h0M3.500 16h0',home:'M3 10l8-7 8 7v9h-5v-6H8v6H3z',companies:'M4 20V4h9v16M13 9h6v11M2 20h19M7 8h3M7 12h3M7 16h3M16 13h0M16 16h0',people:'M8 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2 19c0-4 3-5.500 6-5.500s6 1.500 6 5.500M15 4.500a3.200 3.200 0 0 1 0 6M16.500 13.500c2.500.4 4 2 4 5.500',session:'M11 6C9 4 6 4 3 5v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM11 6v13',attendance:'M4 4h14v15H4zM7.500 11.500l2.500 2.500 4.500-5',progress:'M3 19h17M5 19v-5M9.500 19V9M14 19v-7M18.500 19V4',log:'M3 5h16v14H3zM3 9.500h16M7 3v4M15 3v4M7 13h3M12 13h3',reports:'M5 3h8l4 4v12H5zM13 3v4h4M8 11h6M8 14.500h6',options:'M4 6h7M15 6h3M4 11h2M10 11h8M4 16h8M16 16h2M13 4v4M8 9v4M14 14v4',plus:'M11 4v14M4 11h14',edit:'M4 18l1-4L15 4l3 3L8 17zM13 6l3 3',trash:'M4 6h14M8 6V4h6v2M6 6l1 13h8l1-13M9.500 10v5M12.500 10v5',search:'M10 16a6 6 0 1 0 0-12 6 6 0 0 0 0 12M14.500 14.500L19 19',eye:'M2 11c3-5 6-6 9-6s6 1 9 6c-3 5-6 6-9 6s-6-1-9-6M11 13.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5',pdf:'M11 3v10M7 9.500l4 4 4-4M4 15v4h14v-4',xls:'M4 4h14v14H4zM4 9h14M4 13.500h14M10 4v14',print:'M6 8V3h10v5M6 16H3V8h16v8h-3M6 13h10v6H6z',copy:'M8 8h10v11H8zM14 8V4H4v11h4',wa:'M4 19l1.200-4A7.500 7.500 0 1 1 8 17.700zM8 9c0 3 2 5 5 5l1-1.500-2-1-1 .7c-.8-.4-1.300-1-1.700-1.800l.7-1-1-2z',ok:'M4 11.500l4.500 4.500L18 6',back:'M8 5l6 6-6 6',up:'M11 14V4M7 7.500L11 4l4 3.500M4 14v5h14v-5',lang:'M3 5h9M7.500 3v2M10 5c-.8 4-3.500 6.500-7 8M5 8c1 2.500 3 4 5.500 5M11 19l4-10 4 10M12.300 16h5.400',star:'M11 3l2.500 5 5.500.8-4 3.900 1 5.500-5-2.600-5 2.600 1-5.500-4-3.900 5.500-.8z'};
+const IC={accounts:'M8 10a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400M2 18.500c0-3.800 2.800-5.500 6-5.500 1.200 0 2.300.2 3.300.7M15.500 11.500l4 1.500v2.500c0 2.200-1.700 3.700-4 4.500-2.300-.8-4-2.300-4-4.500V13zM13.900 15.700l1.200 1.200 2-2.200',lock:'M5 10h12v9H5zM8 10V7a3 3 0 0 1 6 0v3M11 13.500v2.500',out:'M9 4H4v14h5M13 7l4 4-4 4M17 11H8',mail:'M3 5h16v12H3zM3 6l8 6 8-6',files:'M3 6h6l2 2h8v11H3zM11 11v5M8.500 13.500L11 11l2.500 2.500',x:'M5 5l12 12M17 5L5 17',minus:'M4 11h14',vd:'M5 8l6 6 6-6',vp:'M8 5l6 6-6 6',vn:'M14 5l-6 6 6 6',vz:'M8 5v12M14 5v12',vy:'M7 4.500l10 6.500-10 6.500z',vi:'M7 6h11M7 11h11M7 16h11M3.500 6h0M3.500 11h0M3.500 16h0',home:'M3 10l8-7 8 7v9h-5v-6H8v6H3z',companies:'M4 20V4h9v16M13 9h6v11M2 20h19M7 8h3M7 12h3M7 16h3M16 13h0M16 16h0',people:'M8 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2 19c0-4 3-5.500 6-5.500s6 1.500 6 5.500M15 4.500a3.200 3.200 0 0 1 0 6M16.500 13.500c2.500.4 4 2 4 5.500',session:'M11 6C9 4 6 4 3 5v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM11 6v13',attendance:'M4 4h14v15H4zM7.500 11.500l2.500 2.500 4.500-5',progress:'M3 19h17M5 19v-5M9.500 19V9M14 19v-7M18.500 19V4',log:'M3 5h16v14H3zM3 9.500h16M7 3v4M15 3v4M7 13h3M12 13h3',reports:'M5 3h8l4 4v12H5zM13 3v4h4M8 11h6M8 14.500h6',options:'M4 6h7M15 6h3M4 11h2M10 11h8M4 16h8M16 16h2M13 4v4M8 9v4M14 14v4',plus:'M11 4v14M4 11h14',edit:'M4 18l1-4L15 4l3 3L8 17zM13 6l3 3',trash:'M4 6h14M8 6V4h6v2M6 6l1 13h8l1-13M9.500 10v5M12.500 10v5',search:'M10 16a6 6 0 1 0 0-12 6 6 0 0 0 0 12M14.500 14.500L19 19',eye:'M2 11c3-5 6-6 9-6s6 1 9 6c-3 5-6 6-9 6s-6-1-9-6M11 13.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5',ppt:'M3 3.500h16V14H3zM11 14v2.500M7 18.500l4-2 4 2M9 11.500V6.300h2.300a1.700 1.700 0 0 1 0 3.400H9',ext:'M12 4h6v6M18 4l-8 8M15.500 12.500V18H4V6.500h5.500',pdf:'M11 3v10M7 9.500l4 4 4-4M4 15v4h14v-4',xls:'M4 4h14v14H4zM4 9h14M4 13.500h14M10 4v14',print:'M6 8V3h10v5M6 16H3V8h16v8h-3M6 13h10v6H6z',copy:'M8 8h10v11H8zM14 8V4H4v11h4',wa:'M4 19l1.200-4A7.500 7.500 0 1 1 8 17.700zM8 9c0 3 2 5 5 5l1-1.500-2-1-1 .7c-.8-.4-1.300-1-1.700-1.800l.7-1-1-2z',ok:'M4 11.500l4.500 4.500L18 6',back:'M8 5l6 6-6 6',up:'M11 14V4M7 7.500L11 4l4 3.500M4 14v5h14v-5',lang:'M3 5h9M7.500 3v2M10 5c-.8 4-3.500 6.500-7 8M5 8c1 2.500 3 4 5.500 5M11 19l4-10 4 10M12.300 16h5.400',star:'M11 3l2.500 5 5.500.8-4 3.900 1 5.500-5-2.600-5 2.600 1-5.500-4-3.900 5.500-.8z'};
 const ic=n=>`<svg class="i" viewBox="0 0 22 22" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 const NAV=[["home","الرئيسية"],["companies","الشركات"],["people","المشاركون"],["session","تسجيل لقاء التلقّي"],["attendance","تسجيل الحضور"],["progress","متابعة الإنجاز"],["log","سجل اللقاءات"],["files","ملفات السور"],["reports","التقارير"],["options","الإعدادات"]];
 const ui={hc:"",cid:"",cq:"",pc:"",pq:"",ac:"",am:"",aq:"",gc:"",lc:"",lf:"",lt:"",lq:"",r:{type:"daily",cid:"",pid:"",sur:"",from:"",to:"",mid:"",ref:""}};
@@ -1997,7 +2060,7 @@ options(){
 <label class="row" style="flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="sexc" ${s.exc?"checked":""} style="width:22px;height:22px;accent-color:var(--em);flex:none;margin-top:3px"><span>${T("احتساب المستأذن ضمن العدد الكلي في نسبة الحضور")}<br><span class="sm mut">${T("عند الإلغاء تُحسب النسبة من الحاضرين والغائبين فقط.")}</span></span></label><button class="btn" style="justify-self:start">${ic("ok")}${T("حفظ الإعدادات")}</button></form>
 <div class="stk" style="align-content:start"><section class="card set"><h2>${T("حفظ البيانات")}</h2><p>${storeMode?T("كل تسجيل يُحفظ تلقائيًا ويبقى بعد إغلاق النظام."):T("المتصفح يمنع التخزين هنا. افتح النظام في متصفح عادي أو أنشئ نسخة احتياطية.")}</p><p class="mut" id="cst">${cloudText()}</p><p class="sm mut">${T("الشركات: {0}، المشاركون: {1}، اللقاءات: {2}",comps().length,people().length,meets().length)}</p></section>
 <section class="card set"><h2>${T("النسخ الاحتياطي ونقل البيانات")}</h2><p class="mut">${T("نزّل النسخة، ثم افتح النظام على الجهاز الآخر واستعدها منه.")}</p><div class="row">${btn("bk",T("إنشاء نسخة احتياطية"),"pdf")}<label class="btn o">${ic("up")}${T("استعادة نسخة")}<input type="file" accept=".json,application/json" id="bfile" hidden></label></div>${btn("xAll",T("تصدير جميع البيانات إلى Excel"),"xls","o")}</section>
-${trCard()}<section class="card set"><h2>${T("مسح البيانات")}</h2><p class="mut">${T("يحذف كل الشركات والمشاركين واللقاءات وملفات PDF. أنشئ نسخة احتياطية قبل ذلك.")}</p>${btn("wipe",T("مسح جميع البيانات"),"trash","d")}</section></div></div>`;
+${trCard()}<section class="card set"><h2>${T("مسح البيانات")}</h2><p class="mut">${T("يحذف كل الشركات والمشاركين واللقاءات وملفات السور. أنشئ نسخة احتياطية قبل ذلك.")}</p>${btn("wipe",T("مسح جميع البيانات"),"trash","d")}</section></div></div>`;
 }};
 const repBtns=()=>(repCan("r.f")||repCan("r.p")?btn("rPrev",T("معاينة A4"),"eye"):"")+(repCan("r.f")?btn("rPdf",T("تنزيل PDF"),"pdf","g"):"")+(adm()?btn("rXls",T("تصدير Excel"),"xls","o"):"")+(repCan("r.p")?btn("rPrint",T("طباعة"),"print","o"):"")+(adm()?btn("rWa",T("نسخ لواتساب"),"wa","o"):"");
 const LS={files:()=>FP.list(),accounts:()=>AP.list(),
@@ -2037,11 +2100,20 @@ const readImg=(file)=>new Promise((y,n)=>{if(!file)return y("");const u=URL.crea
 const inClaude=!!self.claude?.use;let DL=inClaude?claude.use("downloads").catch(()=>null):null;
 /* تطبيق أندرويد: الحفظ في مجلد التنزيلات والطباعة والرجوع عبر الجهاز */
 const APP=self.AlmaherApp||null;
+async function appPut(name,blob){
+  APP.begin(name,blob.type||"application/octet-stream");
+  for(let i=0;i<blob.size;i+=393216){const b=new Uint8Array(await blob.slice(i,i+393216).arrayBuffer());let s="";for(let j=0;j<b.length;j+=8192)s+=String.fromCharCode(...b.subarray(j,j+8192));if(!APP.chunk(btoa(s)))throw 0}
+}
+const appBad=()=>toast(T("تعذّر حفظ الملف على الهاتف. تحقق من المساحة المتاحة."),{bad:1});
 async function appSave(name,blob){
-  try{APP.begin(name,blob.type||"application/octet-stream");
-    for(let i=0;i<blob.size;i+=393216){const b=new Uint8Array(await blob.slice(i,i+393216).arrayBuffer());let s="";for(let j=0;j<b.length;j+=8192)s+=String.fromCharCode(...b.subarray(j,j+8192));if(!APP.chunk(btoa(s)))throw 0}
+  try{await appPut(name,blob);
     const r=APP.end();if(r==="err")throw 0;if(r==="ok")toast(T("حُفظ في مجلد التنزيلات: {0}",name),{undo:()=>APP.share(),lbl:T("مشاركة")});return true}
-  catch{toast(T("تعذّر حفظ الملف على الهاتف. تحقق من المساحة المتاحة."),{bad:1});return false}
+  catch{appBad();return false}
+}
+/* فتح الملف مباشرة في تطبيقه على الهاتف */
+async function appView(name,blob){
+  name=name.replace(/[^\p{L}\p{N}. _-]/gu," ").replace(/\s+/g," ").trim();toast(T("جارٍ فتح الملف…"));
+  try{await appPut(name,blob);const r=APP.view();if(r==="err")throw 0;if(r==="none")toast(T("لا يوجد على هذا الهاتف تطبيق يفتح ملفات PowerPoint. ثبّت PowerPoint ثم أعد المحاولة."),{bad:1})}catch{appBad()}
 }
 /* ===== نسخة الآيفون (تطبيق ويب على الشاشة الرئيسية) ===== */
 const PWA=!!document.querySelector("link[rel=manifest]"),IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,
@@ -2069,7 +2141,9 @@ self.almaherUpdate=()=>{if(!upT&&performance.now()<2e4&&almaherSafe())RL();else 
 function pwaStart(){
   if(!PWA||!("serviceWorker"in navigator))return;let had=!!navigator.serviceWorker.controller,fresh=false,hid=0,chk=Date.now(),reg=null;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had){fresh=true;almaherUpdate()}had=true});
-  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>reg=r).catch(()=>{});
+  /* إن اكتمل الإصدار الجديد أثناء فتح الصفحة فقد يفوت الحدث السابق، فيُقارن رقم الصفحة برقم الإصدار المحفوظ */
+  const me=+document.querySelector("meta[name=b]")?.content||0,late=async()=>{if(fresh||!me||!reg||reg.installing||reg.waiting)return;const n=Math.max(0,...(await caches.keys()).map(k=>+k.replace("almaher-","")||0));if(n>me&&!fresh){fresh=true;almaherUpdate()}};
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{reg=r;for(const t of[0,2500,8000])setTimeout(()=>late().catch(()=>{}),t)}).catch(()=>{});
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){hid=Date.now();return}if(fresh&&hid&&Date.now()-hid>6e4&&almaherSafe())return RL();if(Date.now()-chk>18e5){chk=Date.now();reg?.update().catch(()=>{})}});
 }
 self.almaherBack=()=>{const v=$("#pdv");if(v.open)v.close();else if(dlg.open)dlg.close();else if(document.body.classList.contains("open"))document.body.classList.remove("open");else if(signed&&route!=="home")go("home");else return false;return true};
@@ -2138,7 +2212,7 @@ const A={...VA,...FA,...ACA,insGo(){$("#ins").hidden=true;$("#ins").textContent=
   mRep(id){dlg.close();openRep({mid:id})},
   async mDel(id){const m=get("m",id);if(!await ask(T("حذف اللقاء؟"),T("سيُحذف لقاء {0} يوم {1} مع حضوره، وتُعاد الإحصائيات تلقائيًا.",cname(m.cid),dayN(m.date)+" "+fd(m.date)),T("حذف اللقاء")))return;if(!await del(m))return;if(F?.id===id)F=null;render();toast(T("تم حذف اللقاء"),!adm()?{}:{undo:async()=>{await put(m);render();toast(T("تمت استعادة اللقاء"))}})},
   gRep(){openRep({type:"progress",cid:ui.gc})},
-  sur(i){const v=progC(ui.gc).v,s=SUR[i],n=[...Array(s[1])].map((_,a)=>v[START[i]+a]),ms=meets(ui.gc).filter(m=>m.fs<=+i&&m.ts>=+i);modal(`<h2>${T("سورة {0}",sn(+i))}</h2><p>${T("{0} من {1}",n.filter(Boolean).length,ay(s[1]))}</p><div class="ros ay" style="grid-template-columns:repeat(auto-fill,minmax(38px,1fr))">${n.map((x,a)=>`<a class="${x?"f":""}" style="--v:${x?100:0}%;font-size:14px${x?"":";background:#dfe8e2;color:#44574d;text-shadow:none"}" title="${T("الآية {0}",a+1)}: ${x?T("تم تلقّيها"):T("لم تُتلقَّ بعد")}">${a+1}</a>`).join("")}</div>${ms.length?`<div>${ms.map(m=>`<div class="li"><span class="x">${dayN(m.date)} ${fd(m.date)}<br><span class="mut sm">${rng(m)}</span></span></div>`).join("")}</div>`:""}${filesOf(+i).length?`<div><p class="b">${T("ملفات السورة")}</p>${filesOf(+i).map(f=>fRow(f,1)).join("")}</div>`:""}<div class="row"><button class="btn">${T("إغلاق")}</button>${upBtn(+i,T("رفع PDF"))}</div>`,()=>{})},
+  sur(i){const v=progC(ui.gc).v,s=SUR[i],n=[...Array(s[1])].map((_,a)=>v[START[i]+a]),ms=meets(ui.gc).filter(m=>m.fs<=+i&&m.ts>=+i);modal(`<h2>${T("سورة {0}",sn(+i))}</h2><p>${T("{0} من {1}",n.filter(Boolean).length,ay(s[1]))}</p><div class="ros ay" style="grid-template-columns:repeat(auto-fill,minmax(38px,1fr))">${n.map((x,a)=>`<a class="${x?"f":""}" style="--v:${x?100:0}%;font-size:14px${x?"":";background:#dfe8e2;color:#44574d;text-shadow:none"}" title="${T("الآية {0}",a+1)}: ${x?T("تم تلقّيها"):T("لم تُتلقَّ بعد")}">${a+1}</a>`).join("")}</div>${ms.length?`<div>${ms.map(m=>`<div class="li"><span class="x">${dayN(m.date)} ${fd(m.date)}<br><span class="mut sm">${rng(m)}</span></span></div>`).join("")}</div>`:""}<div><p class="b">${T("ملفات السورة")}</p>${filesOf(+i).map(f=>fRow(f,1)).join("")}<div class="row ups">${upBtn(+i,T("رفع PDF"),"o","pdf")}${upBtn(+i,T("رفع PowerPoint"),"o","ppt")}</div></div><div class="row"><button class="btn">${T("إغلاق")}</button></div>`,()=>{})},
   rType(t){const r=ui.r;r.type=t;if(t==="all")r.cid=r.pid="";if(t==="weekly"||t==="monthly"){r.from="";setPer(0)}else r.from=r.to="";render()},
   rPer(n){setPer(+n);render()},rClr(){openRep({type:ui.r.type});if(/ly$/.test(ui.r.type)&&ui.r.type!=="daily")setPer(0);render()},
   rPrev(_,b){busy(b,async()=>{const p=await pages(bld());modal(`<h2>${T("معاينة التقرير")} (${pl(p.imgs.length,"صفحة واحدة","صفحتان","صفحات","صفحة")})</h2><div class="pv" id="pv">${p.imgs.map((u,i)=>`<img src="${u}" alt="${T("صفحة {0}",i+1)}">`).join("")}</div><div class="row">${repCan("r.f")?btn("rPdf",T("تنزيل PDF"),"pdf","g"):""}${repCan("r.p")?btn("rPrint",T("طباعة"),"print"):""}${btn("pvz",T("تكبير"),"search","o")}<button type="button" class="btn o" data-a="close">${T("إغلاق")}</button></div>`,null,1)})},
@@ -2148,9 +2222,9 @@ const A={...VA,...FA,...ACA,insGo(){$("#ins").hidden=true;$("#ins").textContent=
   rPrint(_,b){busy(b,doPrint)},
   async rWa(){if(!adm()||!await askExport("text"))return;const t=repWa(build(ui.r.type,ui.r)),ok=await copy(t),u="https://wa.me/?text="+encodeURIComponent(t);modal(`<h2>${ok?T("تم نسخ التقرير"):T("نص التقرير")}</h2><p>${ok?T("ألصقه في محادثة واتساب."):T("حدّد النص وانسخه.")}</p><textarea class="in" readonly rows="12">${esc(t)}</textarea><div class="row">${u.length<7000?`<a class="btn g" target="_blank" rel="noopener" href="${esc(u)}">${ic("wa")}${T("فتح واتساب")}</a>`:""}<button class="btn o">${T("إغلاق")}</button></div>`,()=>{})},
   async sNoLogo(){await put({...cfg(),logo:""});render();toast(T("أُزيل الشعار"))},
-  bk(){const f=filesOf();if(!f.length)return backup(false);modal(`<h2>${T("إنشاء نسخة احتياطية")}</h2><label class="row" style="flex-wrap:nowrap"><input type="checkbox" class="ck" id="bkp" checked><span>${T("تضمين ملفات PDF ({0})",fz(f.reduce((a,x)=>a+x.size,0)))}</span></label><p class="sm mut">${T("دون الملفات تبقى أسماؤها في النسخة، ولا يُنقل محتواها إلى الجهاز الآخر.")}</p><div class="row"><button class="btn">${ic("pdf")}${T("إنشاء نسخة احتياطية")}</button>${cancel()}</div>`,async x=>{await backup(x.querySelector("#bkp").checked)})},
+  bk(){const f=filesOf();if(!f.length)return backup(false);modal(`<h2>${T("إنشاء نسخة احتياطية")}</h2><label class="row" style="flex-wrap:nowrap"><input type="checkbox" class="ck" id="bkp" checked><span>${T("تضمين ملفات السور ({0})",fz(f.reduce((a,x)=>a+x.size,0)))}</span></label><p class="sm mut">${T("دون الملفات تبقى أسماؤها في النسخة، ولا يُنقل محتواها إلى الجهاز الآخر.")}</p><div class="row"><button class="btn">${ic("pdf")}${T("إنشاء نسخة احتياطية")}</button>${cancel()}</div>`,async x=>{await backup(x.querySelector("#bkp").checked)})},
   xAll(_,b){busy(b,async()=>await askExport("xlsx")&&save(T("بيانات الماهر {0}",today())+".xlsx",allXlsx()))},
-  async wipe(){if(!await ask(T("مسح جميع البيانات؟"),T("سيُحذف كل ما سجّلته من شركات ومشاركين ولقاءات وملفات PDF، مع بقاء الإعدادات. لا يمكن التراجع إلا بنسخة احتياطية."),T("مسح نهائي"),T("مسح")))return;const gf=filesOf();if(!await del(...["c","p","m","f"].flatMap(k=>list(k))))return;dropFiles(gf);F=null;render();toast(T("تم مسح جميع البيانات"))}
+  async wipe(){if(!await ask(T("مسح جميع البيانات؟"),T("سيُحذف كل ما سجّلته من شركات ومشاركين ولقاءات وملفات السور، مع بقاء الإعدادات. لا يمكن التراجع إلا بنسخة احتياطية."),T("مسح نهائي"),T("مسح")))return;const gf=filesOf();if(!await del(...["c","p","m","f"].flatMap(k=>list(k))))return;dropFiles(gf);F=null;render();toast(T("تم مسح جميع البيانات"))}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a]?.(b.dataset.id,b)});
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset.l){ui[t.dataset.l]=t.value;$("#list").innerHTML=LS[route]()}else if(t.dataset.f==="note"){F.note=t.value;F.sy=null}});
@@ -2170,7 +2244,7 @@ document.addEventListener("change",async e=>{
   else if(t.id==="bfile"&&t.files[0]){
     let a,jf;try{const j=JSON.parse(await t.files[0].text());jf=j.files;if(j.app!=="almaher-ingress"||!Array.isArray(j.rec))throw 0;a=j.rec.map(valid).filter(r=>r&&!r.del&&r.k!=="u")}catch{t.value="";return toast(T("هذا الملف ليس نسخة احتياطية من نظام الماهر."),{bad:1})}t.value="";
     const n=k=>a.filter(r=>r.k===k).length;
-    modal(`<h2>${T("استعادة نسخة احتياطية")}</h2><p>${T("الشركات: {0}، المشاركون: {1}، اللقاءات: {2}",n("c"),n("p"),n("m"))}${n("f")?"<br>"+T("ملفات PDF: {0}",n("f")):""}</p><label class="row"><input type="radio" name="md" value="m" checked style="width:22px;height:22px;accent-color:var(--em)"><span>${T("دمجها مع البيانات الحالية")}</span></label><label class="row"><input type="radio" name="md" value="r" style="width:22px;height:22px;accent-color:var(--em)"><span>${T("استبدال جميع البيانات الحالية بها")}</span></label><div class="row"><button class="btn">${ic("ok")}${T("استعادة")}</button>${cancel()}</div>`,async f=>{
+    modal(`<h2>${T("استعادة نسخة احتياطية")}</h2><p>${T("الشركات: {0}، المشاركون: {1}، اللقاءات: {2}",n("c"),n("p"),n("m"))}${n("f")?"<br>"+T("ملفات السور: {0}",n("f")):""}</p><label class="row"><input type="radio" name="md" value="m" checked style="width:22px;height:22px;accent-color:var(--em)"><span>${T("دمجها مع البيانات الحالية")}</span></label><label class="row"><input type="radio" name="md" value="r" style="width:22px;height:22px;accent-color:var(--em)"><span>${T("استبدال جميع البيانات الحالية بها")}</span></label><div class="row"><button class="btn">${ic("ok")}${T("استعادة")}</button>${cancel()}</div>`,async f=>{
       const rep=f.querySelector("[name=md]:checked").value==="r",ids=new Set(a.map(key)),up=a.filter(r=>{const l=get(r.k,r.id);return rep||!l||r.u>l.u}),gone=rep?["c","p","m","f"].flatMap(k=>list(k)).filter(r=>!ids.has(key(r))).map(r=>({k:r.k,id:r.id,del:1})):[];
       if(SRV){const lo=up.filter(isLocal),gl=gone.filter(isLocal);if(!await srvPut(up.filter(r=>!isLocal(r)),"import")||gone.length&&!await put(...gone.filter(r=>r.k!=="m"||get("c",r.cid))))return;if(lo.length)await put(...lo);toast(T("تمت استعادة النسخة الاحتياطية"))}else if(await put(...up,...gone))toast(T("تمت استعادة النسخة الاحتياطية"));await restoreFiles(jf,a);F=null;render();trPump()});
   }
